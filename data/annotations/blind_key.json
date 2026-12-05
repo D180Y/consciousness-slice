@@ -1,0 +1,122 @@
+{
+  "kepler-1": {
+    "case_id": "kepler",
+    "case": "正圆轨道与椭圆定律",
+    "variable": "火星轨道观测",
+    "role": "observation"
+  },
+  "kepler-2": {
+    "case_id": "kepler",
+    "case": "正圆轨道与椭圆定律",
+    "variable": "太阳位于焦点",
+    "role": "concept"
+  },
+  "kepler-3": {
+    "case_id": "kepler",
+    "case": "正圆轨道与椭圆定律",
+    "variable": "面积定律",
+    "role": "concept"
+  },
+  "kepler-4": {
+    "case_id": "kepler",
+    "case": "正圆轨道与椭圆定律",
+    "variable": "正圆轨道假说",
+    "role": "concept"
+  },
+  "kepler-5": {
+    "case_id": "kepler",
+    "case": "正圆轨道与椭圆定律",
+    "variable": "火星位置 8 角分偏差",
+    "role": "observation"
+  },
+  "mendel-1": {
+    "case_id": "mendel",
+    "case": "融合遗传与孟德尔定律",
+    "variable": "豌豆性状分离",
+    "role": "observation"
+  },
+  "mendel-2": {
+    "case_id": "mendel",
+    "case": "融合遗传与孟德尔定律",
+    "variable": "显隐性关系",
+    "role": "concept"
+  },
+  "mendel-3": {
+    "case_id": "mendel",
+    "case": "融合遗传与孟德尔定律",
+    "variable": "统计方法",
+    "role": "method"
+  },
+  "mendel-4": {
+    "case_id": "mendel",
+    "case": "融合遗传与孟德尔定律",
+    "variable": "融合遗传",
+    "role": "concept"
+  },
+  "mendel-5": {
+    "case_id": "mendel",
+    "case": "融合遗传与孟德尔定律",
+    "variable": "F2 显性表型 3:1 分离比",
+    "role": "observation"
+  },
+  "faraday-1": {
+    "case_id": "faraday",
+    "case": "超距作用与电磁感应",
+    "variable": "电流磁效应",
+    "role": "observation"
+  },
+  "faraday-2": {
+    "case_id": "faraday",
+    "case": "超距作用与电磁感应",
+    "variable": "电磁感应",
+    "role": "concept"
+  },
+  "faraday-3": {
+    "case_id": "faraday",
+    "case": "超距作用与电磁感应",
+    "variable": "场与力线",
+    "role": "concept"
+  },
+  "faraday-4": {
+    "case_id": "faraday",
+    "case": "超距作用与电磁感应",
+    "variable": "超距作用",
+    "role": "concept"
+  },
+  "faraday-5": {
+    "case_id": "faraday",
+    "case": "超距作用与电磁感应",
+    "variable": "感应电流依赖磁通变化",
+    "role": "observation"
+  },
+  "darwin-1": {
+    "case_id": "darwin",
+    "case": "物种不变与自然选择",
+    "variable": "加拉帕戈斯雀喙变异",
+    "role": "observation"
+  },
+  "darwin-2": {
+    "case_id": "darwin",
+    "case": "物种不变与自然选择",
+    "variable": "化石过渡类型",
+    "role": "observation"
+  },
+  "darwin-3": {
+    "case_id": "darwin",
+    "case": "物种不变与自然选择",
+    "variable": "人工选择",
+    "role": "concept"
+  },
+  "darwin-4": {
+    "case_id": "darwin",
+    "case": "物种不变与自然选择",
+    "variable": "物种不变论",
+    "role": "concept"
+  },
+  "darwin-5": {
+    "case_id": "darwin",
+    "case": "物种不变与自然选择",
+    "variable": "适应性变异非随机",
+    "role": "concept"
+  }
+}

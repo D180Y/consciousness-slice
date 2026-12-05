@@ -1,0 +1,280 @@
+{
+  "generated_at": "2026-12-04T17:19:24",
+  "frozen_threshold": 0.6,
+  "annotators": [
+    "AI-annotator-A",
+    "AI-annotator-B"
+  ],
+  "agreement": {
+    "items": 20,
+    "evidence": {
+      "items": 20,
+      "agreements": 20,
+      "agreement_rate": 1.0,
+      "kappa": 1.0,
+      "disagreements": [],
+      "unresolved": []
+    },
+    "concept": {
+      "items": 20,
+      "agreements": 20,
+      "agreement_rate": 1.0,
+      "kappa": 1.0,
+      "disagreements": [],
+      "unresolved": []
+    }
+  },
+  "gold_comparison": {
+    "evidence · A（仅观测）": {
+      "items": 8,
+      "correct": 8,
+      "rate": 1.0
+    },
+    "evidence · B（仅观测）": {
+      "items": 8,
+      "correct": 8,
+      "rate": 1.0
+    },
+    "evidence · 共识（仅观测）": {
+      "items": 8,
+      "correct": 8,
+      "rate": 1.0
+    },
+    "concept · A（全部）": {
+      "items": 20,
+      "correct": 20,
+      "rate": 1.0
+    },
+    "concept · B（全部）": {
+      "items": 20,
+      "correct": 20,
+      "rate": 1.0
+    },
+    "concept · 共识（全部）": {
+      "items": 20,
+      "correct": 20,
+      "rate": 1.0
+    }
+  },
+  "evaluation": {
+    "threshold": 0.6,
+    "evaluated": 20,
+    "unresolved": 0,
+    "confusion": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 4
+    },
+    "metrics": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "per_case": [
+      {
+        "id": "kepler",
+        "title": "正圆轨道与椭圆定律",
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "items": [
+          {
+            "item_id": "kepler-1",
+            "variable": "火星轨道观测",
+            "gold": "none",
+            "predicted": "none",
+            "contradiction": 0.02,
+            "correct": true
+          },
+          {
+            "item_id": "kepler-5",
+            "variable": "火星位置 8 角分偏差",
+            "gold": "conflict",
+            "predicted": "conflict",
+            "contradiction": 1.0,
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "mendel",
+        "title": "融合遗传与孟德尔定律",
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "items": [
+          {
+            "item_id": "mendel-1",
+            "variable": "豌豆性状分离",
+            "gold": "none",
+            "predicted": "none",
+            "contradiction": 0.02,
+            "correct": true
+          },
+          {
+            "item_id": "mendel-5",
+            "variable": "F2 显性表型 3:1 分离比",
+            "gold": "conflict",
+            "predicted": "conflict",
+            "contradiction": 1.0,
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "faraday",
+        "title": "超距作用与电磁感应",
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "items": [
+          {
+            "item_id": "faraday-1",
+            "variable": "电流磁效应",
+            "gold": "none",
+            "predicted": "none",
+            "contradiction": 0.02,
+            "correct": true
+          },
+          {
+            "item_id": "faraday-5",
+            "variable": "感应电流依赖磁通变化",
+            "gold": "conflict",
+            "predicted": "conflict",
+            "contradiction": 0.6,
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "darwin",
+        "title": "物种不变与自然选择",
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "items": [
+          {
+            "item_id": "darwin-1",
+            "variable": "加拉帕戈斯雀喙变异",
+            "gold": "none",
+            "predicted": "none",
+            "contradiction": 0.02,
+            "correct": true
+          },
+          {
+            "item_id": "darwin-2",
+            "variable": "化石过渡类型",
+            "gold": "conflict",
+            "predicted": "conflict",
+            "contradiction": 0.6,
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "items": [
+      {
+        "item_id": "kepler-1",
+        "variable": "火星轨道观测",
+        "gold": "none",
+        "predicted": "none",
+        "contradiction": 0.02,
+        "correct": true
+      },
+      {
+        "item_id": "kepler-5",
+        "variable": "火星位置 8 角分偏差",
+        "gold": "conflict",
+        "predicted": "conflict",
+        "contradiction": 1.0,
+        "correct": true
+      },
+      {
+        "item_id": "mendel-1",
+        "variable": "豌豆性状分离",
+        "gold": "none",
+        "predicted": "none",
+        "contradiction": 0.02,
+        "correct": true
+      },
+      {
+        "item_id": "mendel-5",
+        "variable": "F2 显性表型 3:1 分离比",
+        "gold": "conflict",
+        "predicted": "conflict",
+        "contradiction": 1.0,
+        "correct": true
+      },
+      {
+        "item_id": "faraday-1",
+        "variable": "电流磁效应",
+        "gold": "none",
+        "predicted": "none",
+        "contradiction": 0.02,
+        "correct": true
+      },
+      {
+        "item_id": "faraday-5",
+        "variable": "感应电流依赖磁通变化",
+        "gold": "conflict",
+        "predicted": "conflict",
+        "contradiction": 0.6,
+        "correct": true
+      },
+      {
+        "item_id": "darwin-1",
+        "variable": "加拉帕戈斯雀喙变异",
+        "gold": "none",
+        "predicted": "none",
+        "contradiction": 0.02,
+        "correct": true
+      },
+      {
+        "item_id": "darwin-2",
+        "variable": "化石过渡类型",
+        "gold": "conflict",
+        "predicted": "conflict",
+        "contradiction": 0.6,
+        "correct": true
+      }
+    ]
+  }
+}

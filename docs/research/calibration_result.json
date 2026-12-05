@@ -1,0 +1,4608 @@
+{
+  "generated_at": "2026-12-04T17:19:30",
+  "result": {
+    "sample_size": 10,
+    "role_counts": {
+      "observation": 20,
+      "concept": 32,
+      "method": 4,
+      "evidence": 10
+    },
+    "threshold_grid": [
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "grid": [
+      {
+        "theta": 0.3,
+        "confusion": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.35,
+        "confusion": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.4,
+        "confusion": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.45,
+        "confusion": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.5,
+        "confusion": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.55,
+        "confusion": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.6,
+        "confusion": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.65,
+        "confusion": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 1,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "accuracy": 0.95,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.7,
+        "confusion": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 1,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "accuracy": 0.95,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.75,
+        "confusion": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 3,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1": 0.8235,
+        "accuracy": 0.85,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.8,
+        "confusion": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 4,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "accuracy": 0.8,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.85,
+        "confusion": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 5,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667,
+        "accuracy": 0.75,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.9,
+        "confusion": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 5,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667,
+        "accuracy": 0.75,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.95,
+        "confusion": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 6,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1": 0.5714,
+        "accuracy": 0.7,
+        "false_positive_rate": 0.0
+      }
+    ],
+    "quality_grid": [
+      {
+        "theta": 0.3,
+        "confusion": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 8,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333,
+        "accuracy": 0.6,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.31,
+        "confusion": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 8,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333,
+        "accuracy": 0.6,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.32,
+        "confusion": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 8,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333,
+        "accuracy": 0.6,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.33,
+        "confusion": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 8,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333,
+        "accuracy": 0.6,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.34,
+        "confusion": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 8,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333,
+        "accuracy": 0.6,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.35,
+        "confusion": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 8,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333,
+        "accuracy": 0.6,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.36,
+        "confusion": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 8,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333,
+        "accuracy": 0.6,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.37,
+        "confusion": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 8,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333,
+        "accuracy": 0.6,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.38,
+        "confusion": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 8,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333,
+        "accuracy": 0.6,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.39,
+        "confusion": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 8,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333,
+        "accuracy": 0.6,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.4,
+        "confusion": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 8,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333,
+        "accuracy": 0.6,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.41,
+        "confusion": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 7,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615,
+        "accuracy": 0.65,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.42,
+        "confusion": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 7,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615,
+        "accuracy": 0.65,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.43,
+        "confusion": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 7,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615,
+        "accuracy": 0.65,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.44,
+        "confusion": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 7,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615,
+        "accuracy": 0.65,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.45,
+        "confusion": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 7,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615,
+        "accuracy": 0.65,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.46,
+        "confusion": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 7,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615,
+        "accuracy": 0.65,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.47,
+        "confusion": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 7,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615,
+        "accuracy": 0.65,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.48,
+        "confusion": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 7,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615,
+        "accuracy": 0.65,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.49,
+        "confusion": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 7,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615,
+        "accuracy": 0.65,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.5,
+        "confusion": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 7,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615,
+        "accuracy": 0.65,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.51,
+        "confusion": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 7,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615,
+        "accuracy": 0.65,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.52,
+        "confusion": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 7,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615,
+        "accuracy": 0.65,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.53,
+        "confusion": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 7,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615,
+        "accuracy": 0.65,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.54,
+        "confusion": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 7,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615,
+        "accuracy": 0.65,
+        "false_positive_rate": 0.0
+      },
+      {
+        "theta": 0.55,
+        "confusion": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 7,
+          "tn": 10
+        },
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615,
+        "accuracy": 0.65,
+        "false_positive_rate": 0.0
+      }
+    ],
+    "best": {
+      "theta": 0.6,
+      "confusion": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "false_positive_rate": 0.0,
+      "threshold_kind": "contradiction",
+      "default_threshold": 0.6
+    },
+    "baseline": {
+      "theta": 0.5,
+      "confusion": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 7,
+        "tn": 10
+      },
+      "precision": 1.0,
+      "recall": 0.3,
+      "f1": 0.4615,
+      "accuracy": 0.65,
+      "false_positive_rate": 0.0,
+      "threshold_kind": "quality",
+      "description": "旧版：quality < θ 即判为异常"
+    },
+    "comparison": {
+      "baseline_f1": 0.4615,
+      "fixed_f1": 1.0,
+      "delta_f1": 0.5385,
+      "baseline_false_positives": 0,
+      "fixed_false_positives": 0,
+      "false_positive_reduction": 0,
+      "rescued_normal_concepts": [
+        {
+          "case": "以太漂移与狭义相对论",
+          "name": "以太",
+          "quality": 0.2525,
+          "background": 0.85,
+          "contradiction": null,
+          "reason": "旧范式常态概念；v2 按 role=concept 排除在异常证据评估之外"
+        },
+        {
+          "case": "以太漂移与狭义相对论",
+          "name": "绝对时空",
+          "quality": 0.315,
+          "background": 0.9,
+          "contradiction": null,
+          "reason": "旧范式常态概念；v2 按 role=concept 排除在异常证据评估之外"
+        },
+        {
+          "case": "燃素说与氧化说",
+          "name": "热质说",
+          "quality": 0.3475,
+          "background": 0.85,
+          "contradiction": null,
+          "reason": "旧范式常态概念；v2 按 role=concept 排除在异常证据评估之外"
+        },
+        {
+          "case": "燃素说与氧化说",
+          "name": "燃素说",
+          "quality": 0.3375,
+          "background": 0.85,
+          "contradiction": null,
+          "reason": "旧范式常态概念；v2 按 role=concept 排除在异常证据评估之外"
+        },
+        {
+          "case": "大陆漂移与板块构造",
+          "name": "固定大陆说",
+          "quality": 0.2775,
+          "background": 0.85,
+          "contradiction": null,
+          "reason": "旧范式常态概念；v2 按 role=concept 排除在异常证据评估之外"
+        },
+        {
+          "case": "产褥热与消毒卫生",
+          "name": "瘴气说",
+          "quality": 0.2775,
+          "background": 0.85,
+          "contradiction": null,
+          "reason": "旧范式常态概念；v2 按 role=concept 排除在异常证据评估之外"
+        },
+        {
+          "case": "自然发生说与细菌学说",
+          "name": "自然发生说",
+          "quality": 0.3125,
+          "background": 0.85,
+          "contradiction": null,
+          "reason": "旧范式常态概念；v2 按 role=concept 排除在异常证据评估之外"
+        },
+        {
+          "case": "静态宇宙与大爆炸",
+          "name": "稳态宇宙",
+          "quality": 0.3625,
+          "background": 0.85,
+          "contradiction": null,
+          "reason": "旧范式常态概念；v2 按 role=concept 排除在异常证据评估之外"
+        },
+        {
+          "case": "中心法则与朊病毒",
+          "name": "病原体必有核酸",
+          "quality": 0.42,
+          "background": 0.85,
+          "contradiction": null,
+          "reason": "旧范式常态概念；v2 按 role=concept 排除在异常证据评估之外"
+        },
+        {
+          "case": "蛋白质遗传说与 DNA 双螺旋",
+          "name": "蛋白质遗传说",
+          "quality": 0.3125,
+          "background": 0.85,
+          "contradiction": null,
+          "reason": "旧范式常态概念；v2 按 role=concept 排除在异常证据评估之外"
+        }
+      ]
+    },
+    "ablation": {
+      "background_gate": 0.6,
+      "methods": [
+        {
+          "key": "quality",
+          "name": "仅质量轴",
+          "best": {
+            "theta": 0.5,
+            "confusion": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 7,
+              "tn": 10
+            },
+            "precision": 1.0,
+            "recall": 0.3,
+            "f1": 0.4615,
+            "accuracy": 0.65,
+            "false_positive_rate": 0.0
+          },
+          "grid": [
+            {
+              "theta": 0.3,
+              "confusion": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 8,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333,
+              "accuracy": 0.6,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.31,
+              "confusion": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 8,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333,
+              "accuracy": 0.6,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.32,
+              "confusion": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 8,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333,
+              "accuracy": 0.6,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.33,
+              "confusion": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 8,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333,
+              "accuracy": 0.6,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.34,
+              "confusion": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 8,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333,
+              "accuracy": 0.6,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.35,
+              "confusion": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 8,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333,
+              "accuracy": 0.6,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.36,
+              "confusion": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 8,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333,
+              "accuracy": 0.6,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.37,
+              "confusion": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 8,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333,
+              "accuracy": 0.6,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.38,
+              "confusion": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 8,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333,
+              "accuracy": 0.6,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.39,
+              "confusion": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 8,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333,
+              "accuracy": 0.6,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.4,
+              "confusion": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 8,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333,
+              "accuracy": 0.6,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.41,
+              "confusion": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 7,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615,
+              "accuracy": 0.65,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.42,
+              "confusion": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 7,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615,
+              "accuracy": 0.65,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.43,
+              "confusion": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 7,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615,
+              "accuracy": 0.65,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.44,
+              "confusion": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 7,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615,
+              "accuracy": 0.65,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.45,
+              "confusion": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 7,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615,
+              "accuracy": 0.65,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.46,
+              "confusion": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 7,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615,
+              "accuracy": 0.65,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.47,
+              "confusion": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 7,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615,
+              "accuracy": 0.65,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.48,
+              "confusion": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 7,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615,
+              "accuracy": 0.65,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.49,
+              "confusion": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 7,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615,
+              "accuracy": 0.65,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.5,
+              "confusion": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 7,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615,
+              "accuracy": 0.65,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.51,
+              "confusion": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 7,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615,
+              "accuracy": 0.65,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.52,
+              "confusion": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 7,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615,
+              "accuracy": 0.65,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.53,
+              "confusion": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 7,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615,
+              "accuracy": 0.65,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.54,
+              "confusion": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 7,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615,
+              "accuracy": 0.65,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.55,
+              "confusion": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 7,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615,
+              "accuracy": 0.65,
+              "false_positive_rate": 0.0
+            }
+          ],
+          "per_case": [
+            {
+              "id": "quantum",
+              "title": "黑体辐射与量子论",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "relativity",
+              "title": "以太漂移与狭义相对论",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "mercury",
+              "title": "水星近日点与广义相对论",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "oxygen",
+              "title": "燃素说与氧化说",
+              "confusion": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "tn": 2
+              },
+              "metrics": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "accuracy": 0.6667,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "tectonics",
+              "title": "大陆漂移与板块构造",
+              "confusion": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "tn": 2
+              },
+              "metrics": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "accuracy": 0.6667,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "semmelweis",
+              "title": "产褥热与消毒卫生",
+              "confusion": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "tn": 1
+              },
+              "metrics": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "accuracy": 0.5,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "pasteur",
+              "title": "自然发生说与细菌学说",
+              "confusion": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "tn": 2
+              },
+              "metrics": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "accuracy": 0.6667,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "hubble",
+              "title": "静态宇宙与大爆炸",
+              "confusion": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "tn": 1
+              },
+              "metrics": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "accuracy": 0.5,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "prion",
+              "title": "中心法则与朊病毒",
+              "confusion": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "tn": 0
+              },
+              "metrics": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "accuracy": 0.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "dna",
+              "title": "蛋白质遗传说与 DNA 双螺旋",
+              "confusion": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "tn": 1
+              },
+              "metrics": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "accuracy": 0.5,
+                "false_positive_rate": 0.0
+              }
+            }
+          ],
+          "loo": {
+            "macro_f1": 0.3,
+            "accuracy": 0.65,
+            "cases": [
+              {
+                "id": "quantum",
+                "title": "黑体辐射与量子论",
+                "theta": 0.5,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 1
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "relativity",
+                "title": "以太漂移与狭义相对论",
+                "theta": 0.5,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 0
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "mercury",
+                "title": "水星近日点与广义相对论",
+                "theta": 0.5,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 0
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "oxygen",
+                "title": "燃素说与氧化说",
+                "theta": 0.5,
+                "confusion": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 1,
+                  "tn": 2
+                },
+                "metrics": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "accuracy": 0.6667,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "tectonics",
+                "title": "大陆漂移与板块构造",
+                "theta": 0.5,
+                "confusion": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 1,
+                  "tn": 2
+                },
+                "metrics": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "accuracy": 0.6667,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "semmelweis",
+                "title": "产褥热与消毒卫生",
+                "theta": 0.5,
+                "confusion": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 1,
+                  "tn": 1
+                },
+                "metrics": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "accuracy": 0.5,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "pasteur",
+                "title": "自然发生说与细菌学说",
+                "theta": 0.5,
+                "confusion": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 1,
+                  "tn": 2
+                },
+                "metrics": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "accuracy": 0.6667,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "hubble",
+                "title": "静态宇宙与大爆炸",
+                "theta": 0.5,
+                "confusion": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 1,
+                  "tn": 1
+                },
+                "metrics": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "accuracy": 0.5,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "prion",
+                "title": "中心法则与朊病毒",
+                "theta": 0.5,
+                "confusion": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 1,
+                  "tn": 0
+                },
+                "metrics": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "accuracy": 0.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "dna",
+                "title": "蛋白质遗传说与 DNA 双螺旋",
+                "theta": 0.5,
+                "confusion": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 1,
+                  "tn": 1
+                },
+                "metrics": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "accuracy": 0.5,
+                  "false_positive_rate": 0.0
+                }
+              }
+            ]
+          },
+          "false_positives": 0,
+          "false_negatives": 7
+        },
+        {
+          "key": "residual",
+          "name": "仅残差轴",
+          "best": {
+            "theta": 0.6,
+            "confusion": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 0,
+              "tn": 10
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0
+          },
+          "grid": [
+            {
+              "theta": 0.3,
+              "confusion": {
+                "tp": 10,
+                "fp": 0,
+                "fn": 0,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.35,
+              "confusion": {
+                "tp": 10,
+                "fp": 0,
+                "fn": 0,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.4,
+              "confusion": {
+                "tp": 10,
+                "fp": 0,
+                "fn": 0,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.45,
+              "confusion": {
+                "tp": 10,
+                "fp": 0,
+                "fn": 0,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.5,
+              "confusion": {
+                "tp": 10,
+                "fp": 0,
+                "fn": 0,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.55,
+              "confusion": {
+                "tp": 10,
+                "fp": 0,
+                "fn": 0,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.6,
+              "confusion": {
+                "tp": 10,
+                "fp": 0,
+                "fn": 0,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.65,
+              "confusion": {
+                "tp": 9,
+                "fp": 0,
+                "fn": 1,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.9,
+              "f1": 0.9474,
+              "accuracy": 0.95,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.7,
+              "confusion": {
+                "tp": 9,
+                "fp": 0,
+                "fn": 1,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.9,
+              "f1": 0.9474,
+              "accuracy": 0.95,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.75,
+              "confusion": {
+                "tp": 7,
+                "fp": 0,
+                "fn": 3,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.7,
+              "f1": 0.8235,
+              "accuracy": 0.85,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.8,
+              "confusion": {
+                "tp": 6,
+                "fp": 0,
+                "fn": 4,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75,
+              "accuracy": 0.8,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.85,
+              "confusion": {
+                "tp": 5,
+                "fp": 0,
+                "fn": 5,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6667,
+              "accuracy": 0.75,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.9,
+              "confusion": {
+                "tp": 5,
+                "fp": 0,
+                "fn": 5,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6667,
+              "accuracy": 0.75,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.95,
+              "confusion": {
+                "tp": 4,
+                "fp": 0,
+                "fn": 6,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714,
+              "accuracy": 0.7,
+              "false_positive_rate": 0.0
+            }
+          ],
+          "per_case": [
+            {
+              "id": "quantum",
+              "title": "黑体辐射与量子论",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "relativity",
+              "title": "以太漂移与狭义相对论",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "mercury",
+              "title": "水星近日点与广义相对论",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "oxygen",
+              "title": "燃素说与氧化说",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 2
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "tectonics",
+              "title": "大陆漂移与板块构造",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 2
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "semmelweis",
+              "title": "产褥热与消毒卫生",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "pasteur",
+              "title": "自然发生说与细菌学说",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 2
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "hubble",
+              "title": "静态宇宙与大爆炸",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "prion",
+              "title": "中心法则与朊病毒",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "dna",
+              "title": "蛋白质遗传说与 DNA 双螺旋",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            }
+          ],
+          "loo": {
+            "macro_f1": 1.0,
+            "accuracy": 1.0,
+            "cases": [
+              {
+                "id": "quantum",
+                "title": "黑体辐射与量子论",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 1
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "relativity",
+                "title": "以太漂移与狭义相对论",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 0
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "mercury",
+                "title": "水星近日点与广义相对论",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 0
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "oxygen",
+                "title": "燃素说与氧化说",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 2
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "tectonics",
+                "title": "大陆漂移与板块构造",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 2
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "semmelweis",
+                "title": "产褥热与消毒卫生",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 1
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "pasteur",
+                "title": "自然发生说与细菌学说",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 2
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "hubble",
+                "title": "静态宇宙与大爆炸",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 1
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "prion",
+                "title": "中心法则与朊病毒",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 0
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "dna",
+                "title": "蛋白质遗传说与 DNA 双螺旋",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 1
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              }
+            ]
+          },
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "key": "dual",
+          "name": "双轴（残差 + 背景门控）",
+          "best": {
+            "theta": 0.6,
+            "confusion": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 0,
+              "tn": 10
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0
+          },
+          "grid": [
+            {
+              "theta": 0.3,
+              "confusion": {
+                "tp": 10,
+                "fp": 0,
+                "fn": 0,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.35,
+              "confusion": {
+                "tp": 10,
+                "fp": 0,
+                "fn": 0,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.4,
+              "confusion": {
+                "tp": 10,
+                "fp": 0,
+                "fn": 0,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.45,
+              "confusion": {
+                "tp": 10,
+                "fp": 0,
+                "fn": 0,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.5,
+              "confusion": {
+                "tp": 10,
+                "fp": 0,
+                "fn": 0,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.55,
+              "confusion": {
+                "tp": 10,
+                "fp": 0,
+                "fn": 0,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.6,
+              "confusion": {
+                "tp": 10,
+                "fp": 0,
+                "fn": 0,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.65,
+              "confusion": {
+                "tp": 9,
+                "fp": 0,
+                "fn": 1,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.9,
+              "f1": 0.9474,
+              "accuracy": 0.95,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.7,
+              "confusion": {
+                "tp": 9,
+                "fp": 0,
+                "fn": 1,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.9,
+              "f1": 0.9474,
+              "accuracy": 0.95,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.75,
+              "confusion": {
+                "tp": 7,
+                "fp": 0,
+                "fn": 3,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.7,
+              "f1": 0.8235,
+              "accuracy": 0.85,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.8,
+              "confusion": {
+                "tp": 6,
+                "fp": 0,
+                "fn": 4,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75,
+              "accuracy": 0.8,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.85,
+              "confusion": {
+                "tp": 5,
+                "fp": 0,
+                "fn": 5,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6667,
+              "accuracy": 0.75,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.9,
+              "confusion": {
+                "tp": 5,
+                "fp": 0,
+                "fn": 5,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6667,
+              "accuracy": 0.75,
+              "false_positive_rate": 0.0
+            },
+            {
+              "theta": 0.95,
+              "confusion": {
+                "tp": 4,
+                "fp": 0,
+                "fn": 6,
+                "tn": 10
+              },
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714,
+              "accuracy": 0.7,
+              "false_positive_rate": 0.0
+            }
+          ],
+          "per_case": [
+            {
+              "id": "quantum",
+              "title": "黑体辐射与量子论",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "relativity",
+              "title": "以太漂移与狭义相对论",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "mercury",
+              "title": "水星近日点与广义相对论",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "oxygen",
+              "title": "燃素说与氧化说",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 2
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "tectonics",
+              "title": "大陆漂移与板块构造",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 2
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "semmelweis",
+              "title": "产褥热与消毒卫生",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "pasteur",
+              "title": "自然发生说与细菌学说",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 2
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "hubble",
+              "title": "静态宇宙与大爆炸",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "prion",
+              "title": "中心法则与朊病毒",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            },
+            {
+              "id": "dna",
+              "title": "蛋白质遗传说与 DNA 双螺旋",
+              "confusion": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 1
+              },
+              "metrics": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "accuracy": 1.0,
+                "false_positive_rate": 0.0
+              }
+            }
+          ],
+          "loo": {
+            "macro_f1": 1.0,
+            "accuracy": 1.0,
+            "cases": [
+              {
+                "id": "quantum",
+                "title": "黑体辐射与量子论",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 1
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "relativity",
+                "title": "以太漂移与狭义相对论",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 0
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "mercury",
+                "title": "水星近日点与广义相对论",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 0
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "oxygen",
+                "title": "燃素说与氧化说",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 2
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "tectonics",
+                "title": "大陆漂移与板块构造",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 2
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "semmelweis",
+                "title": "产褥热与消毒卫生",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 1
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "pasteur",
+                "title": "自然发生说与细菌学说",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 2
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "hubble",
+                "title": "静态宇宙与大爆炸",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 1
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "prion",
+                "title": "中心法则与朊病毒",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 0
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              },
+              {
+                "id": "dna",
+                "title": "蛋白质遗传说与 DNA 双螺旋",
+                "theta": 0.6,
+                "confusion": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "tn": 1
+                },
+                "metrics": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "accuracy": 1.0,
+                  "false_positive_rate": 0.0
+                }
+              }
+            ]
+          },
+          "false_positives": 0,
+          "false_negatives": 0
+        }
+      ]
+    },
+    "per_case": [
+      {
+        "id": "quantum",
+        "title": "黑体辐射与量子论",
+        "domain": "物理学",
+        "period": "1890–1913",
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0
+        },
+        "baseline_confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1
+        },
+        "baseline_metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0
+        },
+        "variables": [
+          {
+            "name": "黑体辐射谱",
+            "role": "observation",
+            "anomaly_evidence": false,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "knowledge",
+            "quality": 0.78,
+            "background": 0.9,
+            "predicted": 0.8,
+            "observed": 0.76,
+            "scale": 1.0,
+            "contradiction": 0.04,
+            "contradiction_source": "residual",
+            "source": "Lummer–Pringsheim 实验",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "knowledge"
+          },
+          {
+            "name": "温度",
+            "role": "method",
+            "anomaly_evidence": false,
+            "paradigm_concept": "neutral",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.815,
+            "background": 0.95,
+            "predicted": 0.7,
+            "observed": 0.72,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "黑体实验",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "能量连续假设",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "old",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.59,
+            "background": 0.9,
+            "predicted": 0.9,
+            "observed": 0.86,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "经典统计力学",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "对应原理",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "new",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.45,
+            "background": 0.7,
+            "predicted": 0.55,
+            "observed": 0.64,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Bohr 1913",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "紫外灾难",
+            "role": "observation",
+            "anomaly_evidence": true,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "anomaly",
+            "quality": 0.165,
+            "background": 0.1,
+            "predicted": 1.0,
+            "observed": 0.0183,
+            "scale": 1.0,
+            "contradiction": 0.9817,
+            "contradiction_source": "residual",
+            "source": "Rayleigh–Jeans 公式发散",
+            "anchor_type": "measured",
+            "anchor": {
+              "type": "measured",
+              "quantity": "λ=500 nm、T=5000 K 处 L_RJ / L_Planck",
+              "unit": "无量纲比值",
+              "predicted_raw": 54.699,
+              "observed_raw": 1.0,
+              "scale_raw": 54.699,
+              "normalization": "残差 = |观测−预测|/尺度；此处 (54.699−1)/54.699 ≈ 0.982，归一化后 predicted=1、observed=0.0183",
+              "reference": "Planck 1900 黑体公式；Rayleigh–Jeans 经典极限"
+            },
+            "judgement": "anomaly"
+          },
+          {
+            "name": "能量量子化",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "new",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.2525,
+            "background": 0.1,
+            "predicted": 0.1,
+            "observed": 0.65,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Planck 1900",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          }
+        ],
+        "paradigm": {
+          "case": "quantum",
+          "name": "量子论",
+          "score": 0.807,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.85,
+            "extension": 0.8,
+            "testability": 0.75
+          },
+          "source": "Planck 能量量子假说"
+        }
+      },
+      {
+        "id": "relativity",
+        "title": "以太漂移与狭义相对论",
+        "domain": "物理学",
+        "period": "1887–1916",
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0
+        },
+        "baseline_confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "baseline_metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0
+        },
+        "variables": [
+          {
+            "name": "麦克斯韦方程",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "old",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.805,
+            "background": 0.95,
+            "predicted": 0.9,
+            "observed": 0.88,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Maxwell 1865",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "光速不变",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "new",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.75,
+            "background": 0.9,
+            "predicted": 0.75,
+            "observed": 0.74,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Michelson–Morley 1887",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "洛伦兹变换",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "new",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.6575,
+            "background": 0.8,
+            "predicted": 0.6,
+            "observed": 0.58,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Lorentz 1904",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "以太",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "old",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.2525,
+            "background": 0.85,
+            "predicted": 0.8,
+            "observed": 0.77,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "经典以太假说（革命前属常态科学）",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "以太漂移零结果",
+            "role": "observation",
+            "anomaly_evidence": true,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "anomaly",
+            "quality": 0.2775,
+            "background": 0.1,
+            "predicted": 0.4,
+            "observed": 0.01,
+            "scale": 0.4,
+            "contradiction": 0.975,
+            "contradiction_source": "residual",
+            "source": "Michelson–Morley 1887",
+            "anchor_type": "measured",
+            "anchor": {
+              "type": "measured",
+              "quantity": "干涉条纹位移",
+              "unit": "fringe",
+              "predicted_raw": 0.4,
+              "observed_raw": 0.01,
+              "scale_raw": 0.4,
+              "normalization": "预期位移 0.40 fringe，实测上限约 0.01 fringe，残差 (0.40−0.01)/0.40 ≈ 0.975",
+              "reference": "Michelson & Morley 1887, Am. J. Sci. 34:333–345"
+            },
+            "judgement": "anomaly"
+          },
+          {
+            "name": "绝对时空",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "old",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.315,
+            "background": 0.9,
+            "predicted": 0.8,
+            "observed": 0.78,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Newton 1687（革命前属常态科学）",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          }
+        ],
+        "paradigm": {
+          "case": "relativity",
+          "name": "狭义相对论",
+          "score": 0.834,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.88,
+            "extension": 0.82,
+            "testability": 0.78
+          },
+          "source": "Einstein 论动体的电动力学"
+        }
+      },
+      {
+        "id": "mercury",
+        "title": "水星近日点与广义相对论",
+        "domain": "物理学",
+        "period": "1859–1915",
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0
+        },
+        "baseline_confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "baseline_metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0
+        },
+        "variables": [
+          {
+            "name": "水星近日点进动",
+            "role": "observation",
+            "anomaly_evidence": true,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "anomaly",
+            "quality": 0.405,
+            "background": 0.1,
+            "predicted": 0.0,
+            "observed": 1.0,
+            "scale": 1.0,
+            "contradiction": 1.0,
+            "contradiction_source": "residual",
+            "source": "Le Verrier 1859；Newcomb 1895；Einstein 1915",
+            "anchor_type": "measured",
+            "anchor": {
+              "type": "measured",
+              "quantity": "每世纪近日点异常进动",
+              "unit": "角秒/世纪",
+              "predicted_raw": 0.0,
+              "observed_raw": 43.0,
+              "scale_raw": 43.0,
+              "normalization": "牛顿引力并扣除已知行星摄动后残余异常为 0，观测残余约 43″/世纪，按 43″ 归一化得残差 1.0",
+              "reference": "Newcomb 1895（43.37″/世纪）；Einstein 1915 广义相对论解释"
+            },
+            "judgement": "anomaly"
+          },
+          {
+            "name": "牛顿引力",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "old",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.7825,
+            "background": 0.9,
+            "predicted": 0.55,
+            "observed": 0.53,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Newton 1687（革命前属常态科学）",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "广义相对论",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "new",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.7175,
+            "background": 0.6,
+            "predicted": 0.6,
+            "observed": 0.58,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Einstein 1915",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "等效原理",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "new",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.6625,
+            "background": 0.6,
+            "predicted": 0.55,
+            "observed": 0.53,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Einstein 1907–1915",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "其他行星摄动",
+            "role": "method",
+            "anomaly_evidence": false,
+            "paradigm_concept": "neutral",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.7275,
+            "background": 0.7,
+            "predicted": 0.6,
+            "observed": 0.58,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Le Verrier / Newcomb 摄动计算",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          }
+        ],
+        "paradigm": {
+          "case": "mercury",
+          "name": "广义相对论",
+          "score": 0.819,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.86,
+            "extension": 0.8,
+            "testability": 0.78
+          },
+          "source": "Einstein 1915"
+        }
+      },
+      {
+        "id": "oxygen",
+        "title": "燃素说与氧化说",
+        "domain": "化学",
+        "period": "1770–1789",
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0
+        },
+        "baseline_confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "tn": 2
+        },
+        "baseline_metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.6667,
+          "false_positive_rate": 0.0
+        },
+        "variables": [
+          {
+            "name": "燃烧现象",
+            "role": "observation",
+            "anomaly_evidence": false,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "knowledge",
+            "quality": 0.75,
+            "background": 0.9,
+            "predicted": 0.8,
+            "observed": 0.8,
+            "scale": 1.0,
+            "contradiction": 0.0,
+            "contradiction_source": "residual",
+            "source": "常规燃烧观察",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "knowledge"
+          },
+          {
+            "name": "金属煅烧增重",
+            "role": "observation",
+            "anomaly_evidence": false,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "knowledge",
+            "quality": 0.69,
+            "background": 0.9,
+            "predicted": 0.72,
+            "observed": 0.7,
+            "scale": 1.0,
+            "contradiction": 0.02,
+            "contradiction_source": "residual",
+            "source": "Lavoisier 1772",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "knowledge"
+          },
+          {
+            "name": "氧气",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "new",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.7675,
+            "background": 0.8,
+            "predicted": 0.7,
+            "observed": 0.68,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Priestley 1774 / Lavoisier 1777",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "热质说",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "old",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.3475,
+            "background": 0.85,
+            "predicted": 0.78,
+            "observed": 0.76,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Lavoisier 1789；18 世纪热学常态科学（卡诺 1824 仍以其为基础）",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "摩擦生热",
+            "role": "observation",
+            "anomaly_evidence": true,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "anomaly",
+            "quality": 0.6025,
+            "background": 0.1,
+            "predicted": 0.05,
+            "observed": 0.95,
+            "scale": 1.0,
+            "contradiction": 0.9,
+            "contradiction_source": "residual",
+            "source": "Rumford 1798 炮膛钻孔实验；Davy 1799 真空冰摩擦实验",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "anomaly"
+          },
+          {
+            "name": "燃素说",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "old",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.3375,
+            "background": 0.85,
+            "predicted": 0.8,
+            "observed": 0.77,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Stahl 1703（革命前属常态科学）",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "燃素负质量",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "old",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.1,
+            "background": 0.4,
+            "predicted": 0.18,
+            "observed": 0.78,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "燃素说补救假设",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          }
+        ],
+        "paradigm": {
+          "case": "oxygen",
+          "name": "氧化说",
+          "score": 0.804,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.86,
+            "extension": 0.8,
+            "testability": 0.72
+          },
+          "source": "Lavoisier 燃烧通论"
+        }
+      },
+      {
+        "id": "tectonics",
+        "title": "大陆漂移与板块构造",
+        "domain": "地球科学",
+        "period": "1912–1968",
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0
+        },
+        "baseline_confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "tn": 2
+        },
+        "baseline_metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.6667,
+          "false_positive_rate": 0.0
+        },
+        "variables": [
+          {
+            "name": "大陆轮廓吻合",
+            "role": "observation",
+            "anomaly_evidence": false,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "knowledge",
+            "quality": 0.68,
+            "background": 0.8,
+            "predicted": 0.65,
+            "observed": 0.63,
+            "scale": 1.0,
+            "contradiction": 0.02,
+            "contradiction_source": "residual",
+            "source": "Wegener 1912",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "knowledge"
+          },
+          {
+            "name": "古生物分布",
+            "role": "observation",
+            "anomaly_evidence": false,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "knowledge",
+            "quality": 0.635,
+            "background": 0.8,
+            "predicted": 0.6,
+            "observed": 0.58,
+            "scale": 1.0,
+            "contradiction": 0.02,
+            "contradiction_source": "residual",
+            "source": "Wegener 1915",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "knowledge"
+          },
+          {
+            "name": "海底扩张",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "new",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.7475,
+            "background": 0.85,
+            "predicted": 0.7,
+            "observed": 0.68,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Hess 1962",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "地幔对流",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "new",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.5975,
+            "background": 0.75,
+            "predicted": 0.55,
+            "observed": 0.53,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Holmes 1931",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "海底磁异常条带",
+            "role": "observation",
+            "anomaly_evidence": true,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "anomaly",
+            "quality": 0.625,
+            "background": 0.1,
+            "predicted": 0.2,
+            "observed": 0.9,
+            "scale": 1.0,
+            "contradiction": 0.7,
+            "contradiction_source": "residual",
+            "source": "Vine–Matthews 1963 海底磁异常对称条带",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "anomaly"
+          },
+          {
+            "name": "大陆漂移驱动力缺失",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "neutral",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.145,
+            "background": 0.2,
+            "predicted": 0.75,
+            "observed": 0.2,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Wegener 理论的主要反驳",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "固定大陆说",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "old",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.2775,
+            "background": 0.85,
+            "predicted": 0.8,
+            "observed": 0.77,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "20 世纪初地质学共识（革命前属常态科学）",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          }
+        ],
+        "paradigm": {
+          "case": "tectonics",
+          "name": "板块构造",
+          "score": 0.797,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.84,
+            "extension": 0.79,
+            "testability": 0.74
+          },
+          "source": "Wilson / Morgan / McKenzie 等"
+        }
+      },
+      {
+        "id": "semmelweis",
+        "title": "产褥热与消毒卫生",
+        "domain": "医学",
+        "period": "1847–1865",
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0
+        },
+        "baseline_confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "tn": 1
+        },
+        "baseline_metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.5,
+          "false_positive_rate": 0.0
+        },
+        "variables": [
+          {
+            "name": "产褥热死亡率",
+            "role": "observation",
+            "anomaly_evidence": false,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "knowledge",
+            "quality": 0.76,
+            "background": 0.9,
+            "predicted": 0.8,
+            "observed": 0.78,
+            "scale": 1.0,
+            "contradiction": 0.02,
+            "contradiction_source": "residual",
+            "source": "维也纳总医院第一产科病房 1841–1846 统计",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "knowledge"
+          },
+          {
+            "name": "尸检带菌传播",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "new",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.685,
+            "background": 0.6,
+            "predicted": 0.6,
+            "observed": 0.58,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Semmelweis 1847 病理解释",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "氯水洗手",
+            "role": "method",
+            "anomaly_evidence": false,
+            "paradigm_concept": "neutral",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.7625,
+            "background": 0.5,
+            "predicted": 0.55,
+            "observed": 0.53,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Semmelweis 1847 氯水洗手干预",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "瘴气说",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "old",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.2775,
+            "background": 0.85,
+            "predicted": 0.8,
+            "observed": 0.77,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "19 世纪主流医学（革命前属常态科学）",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "洗手后死亡率骤降",
+            "role": "observation",
+            "anomaly_evidence": true,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "anomaly",
+            "quality": 0.635,
+            "background": 0.1,
+            "predicted": 1.0,
+            "observed": 0.2368,
+            "scale": 1.0,
+            "contradiction": 0.7632,
+            "contradiction_source": "residual",
+            "source": "Semmelweis 1847：第一病房死亡率 11.4% → 2.7%",
+            "anchor_type": "measured",
+            "anchor": {
+              "type": "measured",
+              "quantity": "产褥热死亡率",
+              "unit": "%",
+              "predicted_raw": 11.4,
+              "observed_raw": 2.7,
+              "scale_raw": 11.4,
+              "normalization": "瘴气说预期洗手不改变死亡率（11.4%），实测降至 2.7%，残差 (11.4−2.7)/11.4 ≈ 0.763",
+              "reference": "Semmelweis 1847–1848 维也纳总医院统计；NCBI NBK333430"
+            },
+            "judgement": "anomaly"
+          }
+        ],
+        "paradigm": {
+          "case": "semmelweis",
+          "name": "细菌学说与消毒卫生",
+          "score": 0.747,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.8,
+            "extension": 0.72,
+            "testability": 0.7
+          },
+          "source": "Semmelweis 氯水洗手干预"
+        }
+      },
+      {
+        "id": "pasteur",
+        "title": "自然发生说与细菌学说",
+        "domain": "生物学",
+        "period": "1859–1876",
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0
+        },
+        "baseline_confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "tn": 2
+        },
+        "baseline_metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.6667,
+          "false_positive_rate": 0.0
+        },
+        "variables": [
+          {
+            "name": "微生物普遍存在",
+            "role": "observation",
+            "anomaly_evidence": false,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "knowledge",
+            "quality": 0.7575,
+            "background": 0.8,
+            "predicted": 0.8,
+            "observed": 0.78,
+            "scale": 1.0,
+            "contradiction": 0.02,
+            "contradiction_source": "residual",
+            "source": "Pasteur 显微镜观察",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "knowledge"
+          },
+          {
+            "name": "鹅颈瓶灭菌",
+            "role": "method",
+            "anomaly_evidence": false,
+            "paradigm_concept": "neutral",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.7775,
+            "background": 0.6,
+            "predicted": 0.65,
+            "observed": 0.63,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Pasteur 1859–1864 鹅颈瓶实验",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "发酵与微生物",
+            "role": "observation",
+            "anomaly_evidence": false,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "knowledge",
+            "quality": 0.7175,
+            "background": 0.6,
+            "predicted": 0.6,
+            "observed": 0.58,
+            "scale": 1.0,
+            "contradiction": 0.02,
+            "contradiction_source": "residual",
+            "source": "Pasteur 1857 发酵研究",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "knowledge"
+          },
+          {
+            "name": "自然发生说",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "old",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.3125,
+            "background": 0.85,
+            "predicted": 0.8,
+            "observed": 0.77,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Pouchet 等（革命前属常态科学）",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "灭菌后无微生物生长",
+            "role": "observation",
+            "anomaly_evidence": true,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "anomaly",
+            "quality": 0.6475,
+            "background": 0.1,
+            "predicted": 0.9,
+            "observed": 0.1,
+            "scale": 1.0,
+            "contradiction": 0.8,
+            "contradiction_source": "residual",
+            "source": "Pasteur 鹅颈瓶实验：灭菌肉汤长期不腐",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "anomaly"
+          }
+        ],
+        "paradigm": {
+          "case": "pasteur",
+          "name": "细菌学说（生源论）",
+          "score": 0.774,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.82,
+            "extension": 0.76,
+            "testability": 0.72
+          },
+          "source": "Pasteur 1861 生源论论文"
+        }
+      },
+      {
+        "id": "hubble",
+        "title": "静态宇宙与大爆炸",
+        "domain": "宇宙学",
+        "period": "1929–1965",
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0
+        },
+        "baseline_confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "tn": 1
+        },
+        "baseline_metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.5,
+          "false_positive_rate": 0.0
+        },
+        "variables": [
+          {
+            "name": "星系红移",
+            "role": "observation",
+            "anomaly_evidence": false,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "knowledge",
+            "quality": 0.7925,
+            "background": 0.8,
+            "predicted": 0.6,
+            "observed": 0.58,
+            "scale": 1.0,
+            "contradiction": 0.02,
+            "contradiction_source": "residual",
+            "source": "Hubble 1929 星系退行观测",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "knowledge"
+          },
+          {
+            "name": "哈勃定律",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "new",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.7675,
+            "background": 0.7,
+            "predicted": 0.65,
+            "observed": 0.63,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Hubble 1929：v = H₀d",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "宇宙膨胀",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "new",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.7075,
+            "background": 0.65,
+            "predicted": 0.6,
+            "observed": 0.58,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Lemaître 1927 / Hubble 1929",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "稳态宇宙",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "old",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.3625,
+            "background": 0.85,
+            "predicted": 0.8,
+            "observed": 0.77,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Bondi–Gold–Hoyle 1948（革命前属常态科学）",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "宇宙微波背景",
+            "role": "observation",
+            "anomaly_evidence": true,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "anomaly",
+            "quality": 0.675,
+            "background": 0.1,
+            "predicted": 0.0,
+            "observed": 1.0,
+            "scale": 1.0,
+            "contradiction": 1.0,
+            "contradiction_source": "residual",
+            "source": "Penzias–Wilson 1965：3.5 K 等效温度",
+            "anchor_type": "measured",
+            "anchor": {
+              "type": "measured",
+              "quantity": "天空等效黑体温度超出",
+              "unit": "K",
+              "predicted_raw": 0.0,
+              "observed_raw": 3.5,
+              "scale_raw": 3.5,
+              "normalization": "稳态宇宙预期无剩余黑体辐射（0 K），实测约 3.5 K，按 3.5 K 归一化得残差 1.0",
+              "reference": "Penzias & Wilson 1965, ApJ 142:419；UCLA CMB 史料"
+            },
+            "judgement": "anomaly"
+          }
+        ],
+        "paradigm": {
+          "case": "hubble",
+          "name": "大爆炸宇宙学",
+          "score": 0.815,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.85,
+            "extension": 0.8,
+            "testability": 0.78
+          },
+          "source": "Hubble 1929；Penzias–Wilson 1965"
+        }
+      },
+      {
+        "id": "prion",
+        "title": "中心法则与朊病毒",
+        "domain": "分子生物学",
+        "period": "1982–1997",
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0
+        },
+        "baseline_confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0
+        },
+        "baseline_metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.0,
+          "false_positive_rate": 0.0
+        },
+        "variables": [
+          {
+            "name": "核酸复制中心法则",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "old",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.7775,
+            "background": 0.9,
+            "predicted": 0.8,
+            "observed": 0.78,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Crick 1958 中心法则",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "蛋白质构象",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "new",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.7175,
+            "background": 0.7,
+            "predicted": 0.6,
+            "observed": 0.58,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Prusiner 1982 蛋白质构象假说",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "传染性蛋白质",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "new",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.6375,
+            "background": 0.5,
+            "predicted": 0.5,
+            "observed": 0.48,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Prusiner 1982 朊病毒假说",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "病原体必有核酸",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "old",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.42,
+            "background": 0.85,
+            "predicted": 0.8,
+            "observed": 0.77,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "20 世纪分子生物学共识（革命前属常态科学）",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "无核酸仍可传染",
+            "role": "observation",
+            "anomaly_evidence": true,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "anomaly",
+            "quality": 0.62,
+            "background": 0.1,
+            "predicted": 0.1,
+            "observed": 0.8,
+            "scale": 1.0,
+            "contradiction": 0.7,
+            "contradiction_source": "residual",
+            "source": "Prusiner 1982：羊瘙痒病因子抗核酸酶",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "anomaly"
+          }
+        ],
+        "paradigm": {
+          "case": "prion",
+          "name": "朊病毒假说",
+          "score": 0.727,
+          "passed": false,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.78,
+            "extension": 0.7,
+            "testability": 0.68
+          },
+          "source": "Prusiner 1982, Science 216:136"
+        }
+      },
+      {
+        "id": "dna",
+        "title": "蛋白质遗传说与 DNA 双螺旋",
+        "domain": "生物学",
+        "period": "1944–1953",
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0
+        },
+        "baseline_confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "tn": 1
+        },
+        "baseline_metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.5,
+          "false_positive_rate": 0.0
+        },
+        "variables": [
+          {
+            "name": "肺炎球菌转化",
+            "role": "observation",
+            "anomaly_evidence": true,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "anomaly",
+            "quality": 0.7575,
+            "background": 0.1,
+            "predicted": 0.2,
+            "observed": 0.8,
+            "scale": 1.0,
+            "contradiction": 0.6,
+            "contradiction_source": "residual",
+            "source": "Avery–MacLeod–McCarty 1944",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "anomaly"
+          },
+          {
+            "name": "噬菌体同位素标记",
+            "role": "observation",
+            "anomaly_evidence": false,
+            "paradigm_concept": "neutral",
+            "eligible": true,
+            "label": "knowledge",
+            "quality": 0.7675,
+            "background": 0.65,
+            "predicted": 0.6,
+            "observed": 0.58,
+            "scale": 1.0,
+            "contradiction": 0.02,
+            "contradiction_source": "residual",
+            "source": "Hershey–Chase 1952",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "knowledge"
+          },
+          {
+            "name": "碱基配对",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "new",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.7675,
+            "background": 0.6,
+            "predicted": 0.6,
+            "observed": 0.58,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Watson–Crick 1953",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "蛋白质遗传说",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "old",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.3125,
+            "background": 0.85,
+            "predicted": 0.8,
+            "observed": 0.77,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "20 世纪早期主流（革命前属常态科学）",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          },
+          {
+            "name": "DNA 而非蛋白质携带遗传信息",
+            "role": "concept",
+            "anomaly_evidence": false,
+            "paradigm_concept": "new",
+            "eligible": false,
+            "label": "knowledge",
+            "quality": 0.64,
+            "background": 0.1,
+            "predicted": 0.2,
+            "observed": 0.8,
+            "scale": 1.0,
+            "contradiction": null,
+            "contradiction_source": "not_applicable",
+            "source": "Avery 1944；Hershey–Chase 1952",
+            "anchor_type": "proxy",
+            "anchor": null,
+            "judgement": "excluded"
+          }
+        ],
+        "paradigm": {
+          "case": "dna",
+          "name": "DNA 双螺旋模型",
+          "score": 0.815,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.85,
+            "extension": 0.8,
+            "testability": 0.78
+          },
+          "source": "Watson & Crick 1953, Nature 171:737"
+        }
+      }
+    ],
+    "paradigm": {
+      "passed": 9,
+      "total": 10,
+      "items": [
+        {
+          "case": "quantum",
+          "name": "量子论",
+          "score": 0.807,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.85,
+            "extension": 0.8,
+            "testability": 0.75
+          },
+          "source": "Planck 能量量子假说"
+        },
+        {
+          "case": "relativity",
+          "name": "狭义相对论",
+          "score": 0.834,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.88,
+            "extension": 0.82,
+            "testability": 0.78
+          },
+          "source": "Einstein 论动体的电动力学"
+        },
+        {
+          "case": "mercury",
+          "name": "广义相对论",
+          "score": 0.819,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.86,
+            "extension": 0.8,
+            "testability": 0.78
+          },
+          "source": "Einstein 1915"
+        },
+        {
+          "case": "oxygen",
+          "name": "氧化说",
+          "score": 0.804,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.86,
+            "extension": 0.8,
+            "testability": 0.72
+          },
+          "source": "Lavoisier 燃烧通论"
+        },
+        {
+          "case": "tectonics",
+          "name": "板块构造",
+          "score": 0.797,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.84,
+            "extension": 0.79,
+            "testability": 0.74
+          },
+          "source": "Wilson / Morgan / McKenzie 等"
+        },
+        {
+          "case": "semmelweis",
+          "name": "细菌学说与消毒卫生",
+          "score": 0.747,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.8,
+            "extension": 0.72,
+            "testability": 0.7
+          },
+          "source": "Semmelweis 氯水洗手干预"
+        },
+        {
+          "case": "pasteur",
+          "name": "细菌学说（生源论）",
+          "score": 0.774,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.82,
+            "extension": 0.76,
+            "testability": 0.72
+          },
+          "source": "Pasteur 1861 生源论论文"
+        },
+        {
+          "case": "hubble",
+          "name": "大爆炸宇宙学",
+          "score": 0.815,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.85,
+            "extension": 0.8,
+            "testability": 0.78
+          },
+          "source": "Hubble 1929；Penzias–Wilson 1965"
+        },
+        {
+          "case": "prion",
+          "name": "朊病毒假说",
+          "score": 0.727,
+          "passed": false,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.78,
+            "extension": 0.7,
+            "testability": 0.68
+          },
+          "source": "Prusiner 1982, Science 216:136"
+        },
+        {
+          "case": "dna",
+          "name": "DNA 双螺旋模型",
+          "score": 0.815,
+          "passed": true,
+          "thresholds": {
+            "coverage": 0.8,
+            "extension": 0.7,
+            "testability": 0.6
+          },
+          "values": {
+            "coverage": 0.85,
+            "extension": 0.8,
+            "testability": 0.78
+          },
+          "source": "Watson & Crick 1953, Nature 171:737"
+        }
+      ]
+    },
+    "loo": {
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "cases": [
+        {
+          "id": "quantum",
+          "title": "黑体辐射与量子论",
+          "theta": 0.6,
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0
+          }
+        },
+        {
+          "id": "relativity",
+          "title": "以太漂移与狭义相对论",
+          "theta": 0.6,
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0
+          }
+        },
+        {
+          "id": "mercury",
+          "title": "水星近日点与广义相对论",
+          "theta": 0.6,
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0
+          }
+        },
+        {
+          "id": "oxygen",
+          "title": "燃素说与氧化说",
+          "theta": 0.6,
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 2
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0
+          }
+        },
+        {
+          "id": "tectonics",
+          "title": "大陆漂移与板块构造",
+          "theta": 0.6,
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 2
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0
+          }
+        },
+        {
+          "id": "semmelweis",
+          "title": "产褥热与消毒卫生",
+          "theta": 0.6,
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0
+          }
+        },
+        {
+          "id": "pasteur",
+          "title": "自然发生说与细菌学说",
+          "theta": 0.6,
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 2
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0
+          }
+        },
+        {
+          "id": "hubble",
+          "title": "静态宇宙与大爆炸",
+          "theta": 0.6,
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0
+          }
+        },
+        {
+          "id": "prion",
+          "title": "中心法则与朊病毒",
+          "theta": 0.6,
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0
+          }
+        },
+        {
+          "id": "dna",
+          "title": "蛋白质遗传说与 DNA 双螺旋",
+          "theta": 0.6,
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0
+          }
+        }
+      ]
+    },
+    "notes": [
+      "v2 标签体系把单一 label 拆为 role（observation / concept / method）、anomaly_evidence（布尔）与 paradigm_concept（old / new / neutral）。",
+      "异常证据评估只在 20 个 observation 变量上进行，其中正类 10 个；32 个概念与 4 个方法变量不参与异常 F1。",
+      "concept / method 变量不能再标记为 anomaly_evidence=true，加载器会拒绝这种组合；这消除了“新范式概念被判成异常”的旧混淆。",
+      "5 个变量使用真实测量值锚定（紫外灾难、以太漂移零结果、水星近日点、产褥热死亡率、宇宙微波背景），其余观测变量仍是历史重建的归一化代理值。",
+      "锚定变量的原始量、单位、归一化方式与来源写在数据文件的 anchor 字段中，并由加载器校验原始残差与归一化残差一致（容差 0.005）。",
+      "消融对比：仅质量轴、仅残差轴、双轴（残差 + 背景门控）。当前样本上仅残差轴与双轴结果一致，说明背景门控是保守约束而非主要增益来源。",
+      "样本量为 10 个精选案例、56 个变量，其中 20 个观测变量、10 个异常证据正类，结果不构成统计显著性证据。",
+      "范式三条件阈值仍采用 0.8 / 0.7 / 0.6 的初始猜想，本实验只校准异常阈值。"
+    ]
+  }
+}

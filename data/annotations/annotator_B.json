@@ -1,0 +1,26 @@
+{
+  "annotator": "AI-annotator-B",
+  "protocol": "blind-v4：每案例一个决定性异常；非 concept 一律 neutral",
+  "annotations": {
+    "mendel-3": {"evidence": "none", "concept": "neutral"},
+    "mendel-2": {"evidence": "none", "concept": "new"},
+    "darwin-1": {"evidence": "none", "concept": "neutral"},
+    "faraday-5": {"evidence": "conflict", "concept": "neutral"},
+    "mendel-1": {"evidence": "none", "concept": "neutral"},
+    "kepler-4": {"evidence": "none", "concept": "old"},
+    "faraday-1": {"evidence": "none", "concept": "neutral"},
+    "kepler-1": {"evidence": "none", "concept": "neutral"},
+    "kepler-2": {"evidence": "none", "concept": "new"},
+    "kepler-5": {"evidence": "conflict", "concept": "neutral"},
+    "mendel-4": {"evidence": "none", "concept": "old"},
+    "darwin-4": {"evidence": "none", "concept": "old"},
+    "darwin-5": {"evidence": "none", "concept": "new"},
+    "faraday-3": {"evidence": "none", "concept": "new"},
+    "kepler-3": {"evidence": "none", "concept": "new"},
+    "darwin-3": {"evidence": "none", "concept": "new"},
+    "faraday-2": {"evidence": "none", "concept": "new"},
+    "mendel-5": {"evidence": "conflict", "concept": "neutral"},
+    "faraday-4": {"evidence": "none", "concept": "old"},
+    "darwin-2": {"evidence": "conflict", "concept": "neutral"}
+  }
+}

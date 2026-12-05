@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>意识切片 · 可验证研究工作台</title>
+  <link rel="stylesheet" href="/chat.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>意识切片</span>
+      <b>可验证研究工作台</b>
+    </div>
+    <div class="top-right">
+      <span id="llm-status" class="badge">检测模型…</span>
+      <a class="link" href="/">实验台</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="chat">
+      <div class="workbench-bar">
+        <div class="workbench-selects">
+          <select id="project-select" aria-label="研究项目"></select>
+          <select id="session-select" aria-label="研究会话"></select>
+        </div>
+        <div class="workbench-actions">
+          <button id="load-demo" class="ghost" type="button">载入示例</button>
+          <button id="new-project" class="ghost" type="button">新建项目</button>
+          <button id="new-session" class="ghost" type="button">新建研究</button>
+          <button id="export-session" class="ghost" type="button">导出报告</button>
+        </div>
+        <span id="save-status" class="save-status">正在加载研究…</span>
+      </div>
+
+      <details class="sources" id="sources-panel">
+        <summary>
+          <span>研究资料 / 上下文</span>
+          <span id="source-count" class="source-count">0 段</span>
+        </summary>
+        <textarea id="sources" placeholder="粘贴论文摘要、笔记或资料。空行分段，每段会变成 [S1]、[S2]…"></textarea>
+        <div class="sources-actions">
+          <button id="apply-sources" class="ghost" type="button">应用资料</button>
+          <span id="sources-hint" class="hint">资料随研究会话保存在本地，并作为模型上下文</span>
+        </div>
+      </details>
+
+      <div id="messages" class="messages">
+        <div class="empty" id="empty">
+          <h2>把回答拆成可核查的断言</h2>
+          <p>直接提问，或先附加资料。每条回答都会标注：有来源 / 推断 / 未验证。</p>
+          <p class="empty-hint">点击上方“载入示例”查看完整流程，或直接开始自己的研究。</p>
+        </div>
+      </div>
+
+      <div class="composer">
+        <textarea id="input" placeholder="输入问题，Ctrl+Enter 发送"></textarea>
+        <button id="send" type="button">发送</button>
+      </div>
+      <div class="composer-hint">回答会经过两遍处理：先生成，再逐条核查断言是否被资料支持。</div>
+    </section>
+
+    <aside class="trace">
+      <div class="trace-head">
+        <h3>认知轨迹</h3>
+        <span id="trace-meta">等待提问</span>
+      </div>
+      <div class="trace-cards">
+        <div class="tcard"><span>有来源</span><strong id="count-source">0</strong></div>
+        <div class="tcard"><span>推断</span><strong id="count-inference">0</strong></div>
+        <div class="tcard"><span>未验证</span><strong id="count-unverified">0</strong></div>
+      </div>
+      <div class="trace-section">
+        <h4>断言核查</h4>
+        <div id="claims" class="claims">
+          <p class="placeholder">发送问题后显示。</p>
+        </div>
+      </div>
+      <div class="trace-section">
+        <h4>待验证问题</h4>
+        <ul id="questions" class="questions">
+          <li class="placeholder">暂无。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/chat.js"></script>
+</body>
+</html>

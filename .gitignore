@@ -1,0 +1,5 @@
+config.local.json
+data/workbench.db*
+dist/
+__pycache__/
+*.pyc

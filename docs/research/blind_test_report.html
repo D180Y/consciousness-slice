@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>意识切片 · 独立测试集双盲重标注报告</title>
+<style>
+  :root { --bg:#05080f; --panel:#0d1526; --line:rgba(120,180,255,.16);
+    --text:#dbe7ff; --muted:#8397b8; --cyan:#38e1ff; --green:#34d399; --amber:#fbbf24; --red:#fb7185; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.65; }
+  .wrap { max-width:1080px; margin:0 auto; padding:42px 28px 64px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:15px; letter-spacing:1px; color:#b9cdf0; margin:34px 0 12px;
+    border-left:3px solid var(--cyan); padding-left:10px; }
+  .sub { color:var(--muted); font-size:12.5px; margin-bottom:20px; }
+  .note { border:1px solid rgba(251,191,36,.3); background:rgba(251,191,36,.06);
+    color:#f3d489; border-radius:10px; padding:10px 14px; font-size:12px; }
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .card span { display:block; font-size:10px; color:var(--muted); }
+  .card strong { font-family:"Cascadia Code",Consolas,monospace; font-size:22px; }
+  .card strong.cyan { color:var(--cyan); }
+  .card strong.green { color:var(--green); }
+  .card strong.amber { color:var(--amber); }
+  table { width:100%; border-collapse:collapse; font-size:11.5px; margin-top:8px; }
+  th { text-align:left; font-size:9.5px; letter-spacing:.6px; color:var(--muted);
+    border-bottom:1px solid var(--line); padding:7px 8px; }
+  td { border-bottom:1px dashed rgba(120,180,255,.09); padding:7px 8px; color:#b6c6e2; }
+  td.num { font-family:"Cascadia Code",Consolas,monospace; text-align:right; }
+  tr.bad td { color:var(--red); }
+  footer { margin-top:40px; color:#55688a; font-size:10.5px; border-top:1px solid var(--line); padding-top:14px; }
+  @media (max-width:760px) { .cards { grid-template-columns:repeat(2,1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>独立测试集 · 双盲重标注报告</h1>
+  <div class="sub">测试集 4 个案例 · 标注者 AI-annotator-A 与 AI-annotator-B · 冻结阈值来自 训练集 c* = 0.60</div>
+  <div class="note">本报告只评估流程与泛化表现。若标注者不是独立人类专家，kappa 与 F1 都不能替代人工双盲结论。</div>
+
+  <h2>标注一致性（v2 双字段）</h2>
+  <div class="cards">
+    <div class="card"><span>evidence 一致率</span><strong class="cyan">1.000</strong></div>
+    <div class="card"><span>evidence κ</span><strong class="green">1.000</strong></div>
+    <div class="card"><span>concept 一致率</span><strong class="cyan">1.000</strong></div>
+    <div class="card"><span>concept κ</span><strong class="green">1.000</strong></div>
+  </div>
+
+  <h2>冻结阈值下的 evidence 表现</h2>
+  <div class="cards">
+    <div class="card"><span>冻结阈值 c*</span><strong class="cyan">0.60</strong></div>
+    <div class="card"><span>F1</span><strong class="green">1.000</strong></div>
+    <div class="card"><span>Precision</span><strong>1.000</strong></div>
+    <div class="card"><span>Recall</span><strong>1.000</strong></div>
+  </div>
+  <table>
+    <thead><tr><th>案例</th><th>TP</th><th>FP</th><th>FN</th><th>TN</th><th>F1</th></tr></thead>
+    <tbody><tr><td>正圆轨道与椭圆定律</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td><td class='num'>1.000</td></tr><tr><td>融合遗传与孟德尔定律</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td><td class='num'>1.000</td></tr><tr><td>超距作用与电磁感应</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td><td class='num'>1.000</td></tr><tr><td>物种不变与自然选择</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td><td class='num'>1.000</td></tr></tbody>
+  </table>
+
+  <h2>逐项 evidence 判定</h2>
+  <table>
+    <thead><tr><th>item</th><th>变量</th><th>裁决</th><th>模型</th><th>冲突度</th><th>正确</th></tr></thead>
+    <tbody><tr class=""><td>kepler-1</td><td>火星轨道观测</td><td>none</td><td>none</td><td class='num'>0.02</td><td>✓</td></tr><tr class=""><td>kepler-5</td><td>火星位置 8 角分偏差</td><td>conflict</td><td>conflict</td><td class='num'>1.00</td><td>✓</td></tr><tr class=""><td>mendel-1</td><td>豌豆性状分离</td><td>none</td><td>none</td><td class='num'>0.02</td><td>✓</td></tr><tr class=""><td>mendel-5</td><td>F2 显性表型 3:1 分离比</td><td>conflict</td><td>conflict</td><td class='num'>1.00</td><td>✓</td></tr><tr class=""><td>faraday-1</td><td>电流磁效应</td><td>none</td><td>none</td><td class='num'>0.02</td><td>✓</td></tr><tr class=""><td>faraday-5</td><td>感应电流依赖磁通变化</td><td>conflict</td><td>conflict</td><td class='num'>0.60</td><td>✓</td></tr><tr class=""><td>darwin-1</td><td>加拉帕戈斯雀喙变异</td><td>none</td><td>none</td><td class='num'>0.02</td><td>✓</td></tr><tr class=""><td>darwin-2</td><td>化石过渡类型</td><td>conflict</td><td>conflict</td><td class='num'>0.60</td><td>✓</td></tr></tbody>
+  </table>
+
+  <h2>标注分歧</h2>
+  <table>
+    <thead><tr><th>item</th><th>字段</th><th>标注者 A</th><th>标注者 B</th><th>裁决</th></tr></thead>
+    <tbody><tr><td colspan="5">无分歧。</td></tr></tbody>
+  </table>
+  
+  <h2>与原始 gold 的一致性</h2>
+  <table>
+    <thead><tr><th>字段 / 来源</th><th>一致</th><th>一致率</th></tr></thead>
+    <tbody><tr><td>evidence · A（仅观测）</td><td class='num'>8 / 8</td><td class='num'>1.000</td></tr><tr><td>evidence · B（仅观测）</td><td class='num'>8 / 8</td><td class='num'>1.000</td></tr><tr><td>evidence · 共识（仅观测）</td><td class='num'>8 / 8</td><td class='num'>1.000</td></tr><tr><td>concept · A（全部）</td><td class='num'>20 / 20</td><td class='num'>1.000</td></tr><tr><td>concept · B（全部）</td><td class='num'>20 / 20</td><td class='num'>1.000</td></tr><tr><td>concept · 共识（全部）</td><td class='num'>20 / 20</td><td class='num'>1.000</td></tr></tbody>
+  </table>
+  <p class="sub">evidence 与 concept 分开统计；若标注者彼此高度一致但与 gold 不一致，说明 gold 定义仍有问题。</p>
+
+
+  <footer>意识切片认知引擎 · 独立测试集双盲重标注 v2 · 本报告由程序自动生成，可重新运行复现。</footer>
+</div>
+</body>
+</html>

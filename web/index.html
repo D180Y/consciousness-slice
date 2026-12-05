@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>意识切片认知引擎 · Consciousness Slice Engine</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">CS</div>
+      <div class="brand-text">
+        <h1>意识切片认知引擎</h1>
+        <p>从算力即信息流到意识切片 · 认知动力学与强人工智能边界</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="badge" id="badge-bits">18 bit</span>
+      <span class="badge" id="badge-stages">5 阶段闭环</span>
+      <span class="badge" id="badge-hpf">HPF 115 tests</span>
+      <a class="btn primary" href="/chat">AI 对话</a>
+      <button id="btn-run" class="btn">运行仿真</button>
+      <button id="btn-step" class="btn">单步</button>
+      <button id="btn-reset" class="btn ghost">重置</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel register-panel">
+      <div class="panel-head">
+        <h2>18 比特联合状态寄存器</h2>
+        <span class="mono reg-int" id="reg-int">0x00000</span>
+      </div>
+      <div class="bit-register" id="bit-register"></div>
+      <div class="phase-strip">
+        <span class="phase-label">当前阶段</span>
+        <span id="phase-title">待运行</span>
+        <span class="phase-detail" id="phase-detail">点击「运行仿真」启动五阶段闭环。</span>
+      </div>
+    </section>
+
+    <section class="panel slices-panel">
+      <div class="panel-head">
+        <h2>八层意识切片</h2>
+        <span class="hint">B = ⌈log₂N⌉</span>
+      </div>
+      <div class="slice-grid" id="slice-grid"></div>
+      <div class="reflection-card" id="reflection-card">
+        <div class="reflection-head">
+          <span class="tag">第九切片</span>
+          <strong>元认知反思</strong>
+          <span class="hint">不计入 18 比特</span>
+        </div>
+        <div class="reflection-flow">规律提炼 → 必然性追溯 → 逆向验证 → 策略分派</div>
+        <div class="reflection-body" id="reflection-body">处理对象是推理过程本身：审计规则的必要性，区分经验规则与核心定理。</div>
+      </div>
+    </section>
+
+    <section class="panel dynamics-panel">
+      <div class="panel-head">
+        <h2>问题动力学 · 五状态环</h2>
+        <span class="hint" id="cycle-counter">0 次革命</span>
+      </div>
+      <div class="pipeline" id="pipeline"></div>
+      <div class="log-console" id="log-console">
+        <div class="log-empty">等待引擎输出……</div>
+      </div>
+    </section>
+
+    <section class="panel hpf-panel">
+      <div class="panel-head">
+        <h2>HPF 安全全控</h2>
+        <span class="badge ok" id="hpf-badge">— / 115</span>
+      </div>
+      <div class="hpf-body">
+        <div class="hpf-vector" id="hpf-vector"></div>
+        <div class="hpf-metrics">
+          <div><span>健康度 L₀</span><strong id="hpf-health">2.4495</strong></div>
+          <div><span>三角失衡度 Δ</span><strong id="hpf-delta">0.000</strong></div>
+          <div><span>修复 / 平衡</span><strong id="hpf-cal">0.50 / 0.50</strong></div>
+        </div>
+        <div class="hpf-modules" id="hpf-modules"></div>
+        <ul class="laws" id="hpf-laws"></ul>
+      </div>
+    </section>
+
+    <section class="panel metrics-panel">
+      <div class="panel-head">
+        <h2>运行指标</h2>
+        <span class="hint" id="run-state">待运行</span>
+      </div>
+      <div class="metric-grid" id="metric-grid"></div>
+      <div class="summary-block" id="summary-block"></div>
+    </section>
+
+    <section class="panel causal-panel">
+      <div class="panel-head">
+        <h2>因果空洞分析器</h2>
+        <span class="hint">充要条件判据 + 容量判据</span>
+      </div>
+      <div class="causal-form">
+        <label>条件关系
+          <select id="causal-relation"></select>
+        </label>
+        <label>起点状态数
+          <input id="causal-n" type="number" min="1" value="5" />
+        </label>
+        <label>终点状态数
+          <input id="causal-m" type="number" min="1" value="3" />
+        </label>
+        <button class="btn" id="btn-causal">分析</button>
+      </div>
+      <div class="causal-result" id="causal-result">
+        <p class="muted">输入 n、m 与条件关系，判定因果链是否存在空洞及信息损失。</p>
+      </div>
+    </section>
+
+    <section class="panel variable-panel">
+      <div class="panel-head">
+        <h2>变量评分实验台 · 双轴判定</h2>
+        <span class="hint">质量 S = αR + βO + γM + δC − λN ｜ 异常看冲突度</span>
+      </div>
+      <div class="slider-grid" id="slider-grid"></div>
+      <div class="score-readout">
+        <label class="pressure">压力 P
+          <input id="pressure" type="range" min="0" max="1" step="0.01" value="0.30" />
+        </label>
+        <span class="score-pair"><span>质量 S</span><strong id="score-value">—</strong></span>
+        <span class="score-pair"><span>冲突度</span><strong id="score-anomaly">—</strong></span>
+        <span id="score-state" class="pill">待计算</span>
+        <span class="muted" id="score-threshold"></span>
+      </div>
+    </section>
+
+    <section class="panel boundary-panel">
+      <div class="panel-head">
+        <h2>问题世界三分法</h2>
+        <span class="hint">ΩA / ΩC / ΩB</span>
+      </div>
+      <div class="boundary-form">
+        <label class="check"><input type="checkbox" id="bd-extract" checked /> 变量可客观提取</label>
+        <label class="check"><input type="checkbox" id="bd-poly" checked /> 搜索空间可多项式遍历</label>
+        <button class="btn" id="btn-boundary">判定</button>
+      </div>
+      <div class="boundary-result" id="boundary-result">
+        <p class="muted">ΩA 主观层不可强制；ΩC 认知层 P ≈ NP；ΩB 本体层 P ≠ NP。</p>
+      </div>
+    </section>
+
+    <section class="panel dynamic-panel">
+      <div class="panel-head">
+        <h2>动态变量场 · n → n+1</h2>
+        <span class="hint" id="dynamic-count">n = 0</span>
+      </div>
+      <div class="dynamic-body">
+        <div class="dynamic-main">
+          <div class="dynamic-chips" id="dynamic-chips">
+            <p class="muted">运行仿真后，这里显示活跃变量、出生与消亡。</p>
+          </div>
+          <div class="dynamic-events" id="dynamic-events"></div>
+        </div>
+        <div class="dynamic-side">
+          <div class="dynamic-stats" id="dynamic-stats"></div>
+          <div class="sparkline" id="dynamic-sparkline"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel calibration-panel">
+      <div class="panel-head">
+        <h2>真实科学史 · 阈值校准</h2>
+        <span class="hint" id="calib-status">加载数据集中……</span>
+      </div>
+      <div class="calib-toolbar">
+        <button class="btn primary" id="btn-calibrate">运行校准实验</button>
+        <a class="btn" id="report-link" href="/report" target="_blank" rel="noopener">查看 HTML 报告</a>
+        <a class="btn" href="/blind-report" target="_blank" rel="noopener">独立测试报告</a>
+        <span class="hint">网格搜索冲突度 c + 留一验证</span>
+      </div>
+      <div class="calib-cases" id="calib-cases"></div>
+      <div class="calib-metrics" id="calib-metrics"></div>
+      <div class="table-wrap">
+        <table id="calib-ablation"></table>
+      </div>
+      <div class="table-wrap">
+        <table id="calib-table"></table>
+      </div>
+      <div class="calib-notes" id="calib-notes"></div>
+    </section>
+
+    <section class="panel bit-table-panel">
+      <div class="panel-head">
+        <h2>18 比特编码总表</h2>
+        <span class="hint">数态 4 + 观位 2 + 变量 2 + 动力学 3 + 知识 2 + 边界 2 + 主观 1 + 熵增 2</span>
+      </div>
+      <div class="table-wrap">
+        <table id="bit-table"></table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>逻辑推演的引擎 · 架构即算法</span>
+    <span class="mono" id="footer-status">ENGINE READY</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
