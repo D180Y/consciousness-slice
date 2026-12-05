@@ -3,3 +3,6 @@ data/workbench.db*
 dist/
 __pycache__/
 *.pyc
+# 内部文档：商业测算与服务报价不公开
+docs/business/
+docs/services/
