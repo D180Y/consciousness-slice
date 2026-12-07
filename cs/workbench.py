@@ -168,7 +168,7 @@ class WorkbenchStore:
             connection.execute(
                 "INSERT INTO sessions(id, project_id, title, sources, created_at, updated_at) "
                 "VALUES (?, ?, ?, ?, ?, ?)",
-                (session_id, project_id, title[:120], sources[:20000], now, now),
+                (session_id, project_id, title[:120], sources[:500000], now, now),
             )
             connection.execute(
                 "UPDATE projects SET updated_at = ? WHERE id = ?", (now, project_id)
@@ -262,7 +262,7 @@ class WorkbenchStore:
     ) -> dict:
         current = self.get_session(session_id)
         new_title = current["title"] if title is None else (title.strip() or "未命名研究")
-        new_sources = current["sources"] if sources is None else sources[:20000]
+        new_sources = current["sources"] if sources is None else sources[:500000]
         now = _now()
         with self._transaction() as connection:
             connection.execute(

@@ -186,6 +186,13 @@ body {
 
 .ghost:hover { background: rgba(56, 225, 255, 0.08); }
 
+.file-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
 .hint { color: var(--muted); font-size: 11px; }
 
 .messages {

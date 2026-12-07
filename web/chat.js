@@ -65,7 +65,7 @@ async function loadStatus() {
       node.textContent = "演示模式 · 未调用真实模型";
       node.className = "badge warn";
     } else {
-      node.textContent = `DeepSeek · ${data.model}`;
+      node.textContent = `${data.provider || "模型"} · ${data.model}`;
       node.className = "badge ok";
     }
   } catch (error) {
@@ -80,8 +80,12 @@ function sourceCount() {
   return value.split(/\n\s*\n/).filter((part) => part.trim()).length;
 }
 
+function sourceChars() {
+  return $("sources").value.trim().length;
+}
+
 function refreshSources() {
-  $("source-count").textContent = `${sourceCount()} 段`;
+  $("source-count").textContent = `${sourceChars().toLocaleString()} 字 · ${sourceCount()} 段`;
 }
 
 function emptyState() {
@@ -148,9 +152,16 @@ function renderTrace(data) {
   $("count-unverified").textContent = String(counts.unverified);
 
   const meta = data.meta || {};
-  $("trace-meta").textContent = meta.mock
+  let baseMeta = meta.mock
     ? "演示模式"
     : `${meta.model || "模型"} · 核查${auditLabel(meta.audit)}`;
+  const tools = meta.tools_used || [];
+  if (tools.length) baseMeta += ` · 工具 ${tools.map((item) => item.id).join(" ")}`;
+  else if (meta.tool_plan === "unavailable") baseMeta += " · 数学工具不可用";
+  else if (meta.tool_plan === "failed") baseMeta += " · 数学工具执行失败";
+  $("trace-meta").textContent = meta.source_warning
+    ? `${baseMeta} · ${meta.source_warning}`
+    : baseMeta;
 
   const claimsBox = $("claims");
   claimsBox.innerHTML = "";
@@ -161,7 +172,9 @@ function renderTrace(data) {
     card.appendChild(el("p", null, claim.text));
     const tags = el("div", "tags");
     tags.appendChild(el("span", `pill ${claim.support}`, supportLabel(claim.support)));
-    tags.appendChild(el("span", "pill", `置信 ${Math.round((claim.confidence || 0) * 100)}%`));
+    const confText =
+      claim.confidence > 0 ? `置信 ${Math.round(claim.confidence * 100)}%` : "置信未评估";
+    tags.appendChild(el("span", "pill", confText));
     if (claim.audit) {
       tags.appendChild(
         el("span", claim.audit === "unsupported" ? "pill bad" : "pill", auditLabel(claim.audit))
@@ -169,6 +182,9 @@ function renderTrace(data) {
     }
     if (claim.source_ids && claim.source_ids.length) {
       tags.appendChild(el("span", "pill", claim.source_ids.join(" ")));
+    }
+    if (claim.tool_ids && claim.tool_ids.length) {
+      tags.appendChild(el("span", "pill", `工具 ${claim.tool_ids.join(" ")}`));
     }
     card.appendChild(tags);
     claimsBox.appendChild(card);
@@ -348,6 +364,48 @@ $("input").addEventListener("keydown", (event) => {
     send();
   }
 });
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const bytes = new Uint8Array(reader.result);
+      let binary = "";
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      resolve(btoa(binary));
+    };
+    reader.onerror = () => reject(new Error("读取文件失败"));
+    reader.readAsArrayBuffer(file);
+  });
+}
+
+$("source-file").addEventListener("change", async (event) => {
+  const files = Array.from(event.target.files || []);
+  event.target.value = "";
+  if (!files.length || !state.sessionId) return;
+  for (const file of files) {
+    if (file.size > 10 * 1024 * 1024) {
+      $("sources-hint").textContent = `${file.name} 超过 10MB 上限`;
+      continue;
+    }
+    $("sources-hint").textContent = `正在导入 ${file.name}…`;
+    try {
+      const data = await post("/api/workbench/sources/import", {
+        session_id: state.sessionId,
+        filename: file.name,
+        data_base64: await fileToBase64(file),
+      });
+      $("sources").value = data.sources || "";
+      refreshSources();
+      $("sources-hint").textContent = `已导入 ${data.filename} · 共 ${data.chars.toLocaleString()} 字`;
+    } catch (error) {
+      $("sources-hint").textContent = `${file.name} 导入失败：${error.message}`;
+    }
+  }
+});
+
 $("sources").addEventListener("input", refreshSources);
 $("apply-sources").addEventListener("click", async () => {
   refreshSources();

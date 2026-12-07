@@ -42,8 +42,10 @@
         </summary>
         <textarea id="sources" placeholder="粘贴论文摘要、笔记或资料。空行分段，每段会变成 [S1]、[S2]…"></textarea>
         <div class="sources-actions">
+          <label class="ghost file-label" for="source-file">导入文件</label>
+          <input id="source-file" type="file" accept=".txt,.md,.csv,.docx" multiple hidden />
           <button id="apply-sources" class="ghost" type="button">应用资料</button>
-          <span id="sources-hint" class="hint">资料随研究会话保存在本地，并作为模型上下文</span>
+          <span id="sources-hint" class="hint">支持 txt / md / csv / docx，单文件 ≤ 10MB</span>
         </div>
       </details>
 

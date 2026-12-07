@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import io
 import json
+import zipfile
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Optional
 from urllib.parse import parse_qs, urlparse
+from xml.etree import ElementTree as ET
 
 from .base import TOTAL_BITS, describe_registry
 from .calibration import run_calibration
@@ -28,11 +32,43 @@ from .dynamic_variables import demo_dynamic_field
 from .engine import ROUND_SCRIPT, ConsciousnessEngine
 from .hpf import HPFSystem
 from .layers import BoundaryJudge, VariableExtractor
-from .llm import LLMError, generate_verified_answer, status as llm_status
+from .llm import LLMError, generate_verified_answer, split_sources, status as llm_status
 from .report import BUSINESS_DIR, RESEARCH_DIR, SERVICE_DIR, write_report
 from .workbench import WorkbenchStore, render_audit_report
 
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+MAX_BODY_BYTES = 20 * 1024 * 1024
+_DOCX_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+
+
+def extract_document_text(filename: str, raw: bytes) -> str:
+    """从 txt / md / csv / docx 中提取纯文本，零第三方依赖。"""
+    suffix = Path(filename).suffix.lower()
+    if suffix in (".txt", ".md", ".csv", ".log", ".json", ".tex"):
+        for encoding in ("utf-8-sig", "utf-8", "gb18030"):
+            try:
+                return raw.decode(encoding)
+            except UnicodeDecodeError:
+                continue
+        raise ValueError("无法识别文本编码，请另存为 UTF-8 后重试")
+    if suffix == ".docx":
+        try:
+            with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                root = ET.fromstring(archive.read("word/document.xml"))
+        except (zipfile.BadZipFile, KeyError, ET.ParseError) as exc:
+            raise ValueError("docx 文件无法解析，请确认文件未损坏") from exc
+        paragraphs = []
+        for paragraph in root.iter(_DOCX_NS + "p"):
+            line = "".join(
+                node.text or "" for node in paragraph.iter(_DOCX_NS + "t")
+            ).strip()
+            if line:
+                paragraphs.append(line)
+        return "\n\n".join(paragraphs)
+    if suffix == ".pdf":
+        raise ValueError("暂不支持 PDF；请复制正文粘贴，或先转成 docx / txt")
+    raise ValueError("暂不支持该文件类型；目前支持 txt、md、csv、docx")
 
 STATIC_FILES = {
     "/": ("index.html", "text/html; charset=utf-8"),
@@ -90,6 +126,8 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", "0") or 0)
         if length <= 0:
             return {}
+        if length > MAX_BODY_BYTES:
+            raise ValueError("请求体超过 20MB 上限")
         raw = self.rfile.read(length)
         try:
             data = json.loads(raw.decode("utf-8"))
@@ -243,6 +281,8 @@ class Handler(BaseHTTPRequestHandler):
                         str(payload.get("sources", "")),
                     )
                 )
+            elif path == "/api/workbench/sources/import":
+                self._handle_source_import(payload)
             elif path == "/api/workbench/session/update":
                 self._send_json(
                     WorkbenchStore().update_session(
@@ -324,6 +364,40 @@ class Handler(BaseHTTPRequestHandler):
         result["asymmetry"] = CausalHoleAnalyzer.asymmetry_demo()
         self._send_json(result)
 
+    def _handle_source_import(self, payload: dict) -> None:
+        session_id = str(payload.get("session_id", "")).strip()
+        if not session_id:
+            raise ValueError("缺少 session_id")
+        filename = str(payload.get("filename", "")).strip() or "未命名文件"
+        encoded = payload.get("data_base64", "")
+        if not isinstance(encoded, str) or not encoded.strip():
+            raise ValueError("缺少文件内容")
+        try:
+            raw = base64.b64decode(encoded, validate=True)
+        except (ValueError, TypeError) as exc:
+            raise ValueError("文件内容不是有效的 base64") from exc
+        if len(raw) > MAX_UPLOAD_BYTES:
+            raise ValueError("文件超过 10MB 上限")
+        text = extract_document_text(filename, raw).strip()
+        if not text:
+            raise ValueError("文件里没有可提取的文字")
+
+        store = WorkbenchStore()
+        session = store.get_session(session_id)
+        block = f"《{filename}》\n{text}"
+        combined = (session["sources"].rstrip() + "\n\n" + block).strip()
+        updated = store.update_session(session_id, sources=combined)
+        sources = split_sources(updated["sources"])
+        self._send_json(
+            {
+                "session_id": session_id,
+                "filename": filename,
+                "sources": updated["sources"],
+                "sources_count": len(sources),
+                "chars": sum(len(source["text"]) for source in sources),
+            }
+        )
+
     def _handle_chat(self, payload: dict) -> None:
         messages = payload.get("messages")
         if not isinstance(messages, list) or not messages:
@@ -351,7 +425,7 @@ class Handler(BaseHTTPRequestHandler):
                 store.update_session(session_id, sources=sources)
             else:
                 sources = session["sources"]
-        result = generate_verified_answer(cleaned, sources[:12000])
+        result = generate_verified_answer(cleaned, sources)
         if store:
             store.append_message(session_id, "user", cleaned[-1]["content"])
             store.append_message(session_id, "assistant", result["answer"], result)

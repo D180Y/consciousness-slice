@@ -65,6 +65,89 @@ class ClaimTests(unittest.TestCase):
         self.assertEqual(merged[0]["audit"], "unsupported")
         self.assertLessEqual(merged[0]["confidence"], 0.35)
 
+    def test_audit_supported_without_evidence_is_downgraded(self):
+        claims = [
+            {
+                "text": "干预组体重下降 2.1 kg",
+                "support": "source",
+                "source_ids": ["S1"],
+                "confidence": 0.9,
+                "audit": "unchecked",
+            }
+        ]
+        merged = _merge_audit(
+            claims,
+            {"claims": [{"index": 0, "verdict": "supported", "reason": "看起来支持"}]},
+            [{"id": "S1", "text": "8 周后干预组体重平均下降 2.1 kg。"}],
+        )
+        self.assertEqual(merged[0]["audit"], "uncertain")
+        self.assertLessEqual(merged[0]["confidence"], 0.6)
+
+    def test_audit_supported_with_verbatim_evidence(self):
+        claims = [
+            {
+                "text": "干预组体重下降 2.1 kg",
+                "support": "inference",
+                "source_ids": [],
+                "confidence": 0.7,
+                "audit": "unchecked",
+            }
+        ]
+        merged = _merge_audit(
+            claims,
+            {
+                "claims": [
+                    {
+                        "index": 0,
+                        "verdict": "supported",
+                        "source_id": "S1",
+                        "evidence": "干预组体重平均下降 2.1 kg",
+                        "reason": "原文一致",
+                    }
+                ]
+            },
+            [{"id": "S1", "text": "8 周后干预组体重平均下降 2.1 kg。"}],
+        )
+        self.assertEqual(merged[0]["audit"], "supported")
+        self.assertEqual(merged[0]["support"], "source")
+        self.assertIn("S1", merged[0]["source_ids"])
+        self.assertTrue(merged[0]["evidence"])
+
+    def test_heading_claims_are_filtered(self):
+        claims = _normalize_claims(
+            [
+                {"text": "1. 核心定义与底层逻辑："},
+                {"text": "2. 核心架构与层级权责："},
+                {"text": "干预组体重平均下降 2.1 kg。"},
+            ]
+        )
+        self.assertEqual(len(claims), 1)
+        self.assertIn("2.1 kg", claims[0]["text"])
+
+    def test_unrelated_sources_are_refused(self):
+        result = generate_verified_answer(
+            [{"role": "user", "content": "水星近日点异常是多少？"}],
+            "实验组显著优于对照组，样本量较小。",
+            settings=LLMSettings(
+                api_key="", base_url="http://127.0.0.1:9", model="mock", mock=True
+            ),
+        )
+        self.assertTrue(result["meta"].get("mismatch"))
+        self.assertEqual(result["claims"], [])
+        self.assertIn("没有明显关联", result["answer"])
+
+    def test_short_sources_raise_warning(self):
+        result = generate_verified_answer(
+            [{"role": "user", "content": "实验组和对照组的结果如何？"}],
+            "实验组优于对照组。",
+            settings=LLMSettings(
+                api_key="", base_url="http://127.0.0.1:9", model="mock", mock=True
+            ),
+        )
+        self.assertIn("source_warning", result["meta"])
+        self.assertTrue(result["meta"]["source_warning"])
+        self.assertFalse(result["meta"].get("mismatch"))
+
     def test_audit_uncertain_caps_confidence(self):
         claims = [
             {

@@ -6,3 +6,6 @@ __pycache__/
 # 内部文档：商业测算与服务报价不公开
 docs/business/
 docs/services/
+# 评测标注数据与运行结果属于服务资产，不随开源版发布
+benchmarks/**/dataset*.json
+benchmarks/**/results/
