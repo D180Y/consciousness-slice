@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import copy
 import io
 import json
 import zipfile
@@ -34,6 +35,14 @@ from .hpf import HPFSystem
 from .layers import BoundaryJudge, VariableExtractor
 from .llm import LLMError, generate_verified_answer, split_sources, status as llm_status
 from .report import BUSINESS_DIR, RESEARCH_DIR, SERVICE_DIR, write_report
+from .self_loss import (
+    HISTORY_TTL_SECONDS,
+    dedupe_turns,
+    find_duplicate,
+    overlap_stats,
+    trim_turns_by_ttl,
+    turn_chars,
+)
 from .workbench import WorkbenchStore, render_audit_report
 
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"
@@ -42,8 +51,45 @@ MAX_BODY_BYTES = 20 * 1024 * 1024
 _DOCX_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
 
+def _pdf_pages(raw: bytes) -> list:
+    """按页提取 PDF 文本，优先使用 PyMuPDF（可选依赖）。"""
+    try:
+        try:
+            import pymupdf as pdf_lib
+        except ImportError:
+            import fitz as pdf_lib
+    except ImportError as exc:
+        raise ValueError(
+            "服务器未安装 PDF 解析依赖；请安装 pymupdf，或把 PDF 转成 docx / txt"
+        ) from exc
+    try:
+        document = pdf_lib.open(stream=raw, filetype="pdf")
+    except Exception as exc:  # PyMuPDF 对损坏文件抛出的异常类型较多
+        raise ValueError("PDF 文件无法解析，请确认文件未损坏") from exc
+    try:
+        if getattr(document, "needs_pass", False):
+            raise ValueError("PDF 带有密码保护，请先解除密码后重试")
+        pages = []
+        for index, page in enumerate(document, start=1):
+            text = page.get_text("text").strip()
+            if text:
+                pages.append({"page": index, "text": text})
+        if not pages:
+            raise ValueError("PDF 没有可提取的文字（可能是扫描件），请先 OCR 或转成 txt")
+        return pages
+    finally:
+        document.close()
+
+
+def extract_document_pages(filename: str, raw: bytes) -> list:
+    """把文档转成带页码的文本块；非 PDF 统一返回 page=None。"""
+    if Path(filename).suffix.lower() == ".pdf":
+        return _pdf_pages(raw)
+    return [{"page": None, "text": extract_document_text(filename, raw)}]
+
+
 def extract_document_text(filename: str, raw: bytes) -> str:
-    """从 txt / md / csv / docx 中提取纯文本，零第三方依赖。"""
+    """从 txt / md / csv / docx / pdf 中提取纯文本。"""
     suffix = Path(filename).suffix.lower()
     if suffix in (".txt", ".md", ".csv", ".log", ".json", ".tex"):
         for encoding in ("utf-8-sig", "utf-8", "gb18030"):
@@ -67,8 +113,53 @@ def extract_document_text(filename: str, raw: bytes) -> str:
                 paragraphs.append(line)
         return "\n\n".join(paragraphs)
     if suffix == ".pdf":
-        raise ValueError("暂不支持 PDF；请复制正文粘贴，或先转成 docx / txt")
-    raise ValueError("暂不支持该文件类型；目前支持 txt、md、csv、docx")
+        return "\n\n".join(page["text"] for page in _pdf_pages(raw))
+    raise ValueError("暂不支持该文件类型；目前支持 txt、md、csv、docx、pdf")
+
+def _reuse_previous_answer(entry: dict, duplicate: dict, saved_chars: int) -> dict:
+    """复用历史可核查结果，并标注自流失命中信息。"""
+    base = entry.get("result")
+    if isinstance(base, dict):
+        result = copy.deepcopy(base)
+    else:
+        result = {
+            "answer": entry.get("answer", ""),
+            "claims": [],
+            "open_questions": [],
+            "meta": {"audit": "cached", "mock": False},
+        }
+    meta = result.setdefault("meta", {})
+    meta["self_loss"] = {
+        "hit": True,
+        "reason": duplicate.get("reason", "similar"),
+        "similarity": duplicate.get("score", 1.0),
+        "matched_question": duplicate.get("matched_question", ""),
+        "matched_message_id": entry.get("answer_id"),
+        "saved_model_calls": 1,
+        "saved_chars": saved_chars,
+    }
+    return result
+
+
+def _session_history(store, session_id: str, question: str) -> tuple:
+    """从数据库重建会话上下文：先按 TTL 流失过期轮次，再去重重复提问。"""
+    turns = store.recent_turns(session_id, limit=20)
+    kept, expired = trim_turns_by_ttl(turns, HISTORY_TTL_SECONDS)
+    kept, duplicates = dedupe_turns(kept)
+    messages = []
+    for turn in kept:
+        messages.append({"role": "user", "content": turn["question"]})
+        if turn.get("answer"):
+            messages.append({"role": "assistant", "content": turn["answer"]})
+    if question:
+        messages.append({"role": "user", "content": question})
+    loss = {
+        "history_trimmed": len(expired),
+        "history_deduped": len(duplicates),
+        "saved_chars": turn_chars(expired) + turn_chars(duplicates),
+    }
+    return messages[-20:], loss
+
 
 STATIC_FILES = {
     "/": ("index.html", "text/html; charset=utf-8"),
@@ -230,10 +321,28 @@ class Handler(BaseHTTPRequestHandler):
             session_id = parse_qs(urlparse(self.path).query).get("id", [""])[0]
             self._send_json(WorkbenchStore().get_session(session_id))
             return
+        if path == "/api/workbench/documents":
+            self._handle_documents_list()
+            return
+        if path == "/api/workbench/self-loss":
+            session_id = parse_qs(urlparse(self.path).query).get("session_id", [""])[0]
+            try:
+                store = WorkbenchStore()
+                stats = store.self_loss_stats(session_id)
+                stats["context"] = store.context_loss_stats(session_id)
+                self._send_json(stats)
+            except ValueError as exc:
+                self._send_error_json(HTTPStatus.BAD_REQUEST, str(exc))
+            except Exception as exc:
+                self._send_error_json(HTTPStatus.INTERNAL_SERVER_ERROR, f"内部错误：{exc}")
+            return
         if path == "/workbench/export":
             session_id = parse_qs(urlparse(self.path).query).get("id", [""])[0]
-            session = WorkbenchStore().get_session(session_id)
-            body = render_audit_report(session).encode("utf-8")
+            store = WorkbenchStore()
+            session = store.get_session(session_id)
+            body = render_audit_report(
+                session, store.session_attached_sources(session_id)
+            ).encode("utf-8")
             self.send_response(HTTPStatus.OK)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
@@ -283,6 +392,12 @@ class Handler(BaseHTTPRequestHandler):
                 )
             elif path == "/api/workbench/sources/import":
                 self._handle_source_import(payload)
+            elif path == "/api/workbench/documents/import":
+                self._handle_document_import(payload)
+            elif path == "/api/workbench/documents/mount":
+                self._handle_document_mount(payload, mount=True)
+            elif path == "/api/workbench/documents/unmount":
+                self._handle_document_mount(payload, mount=False)
             elif path == "/api/workbench/session/update":
                 self._send_json(
                     WorkbenchStore().update_session(
@@ -398,6 +513,88 @@ class Handler(BaseHTTPRequestHandler):
             }
         )
 
+    def _handle_documents_list(self) -> None:
+        query = parse_qs(urlparse(self.path).query)
+        project_id = query.get("project_id", [""])[0].strip()
+        session_id = query.get("session_id", [""])[0].strip()
+        try:
+            store = WorkbenchStore()
+            mounted = set()
+            if session_id:
+                session = store.get_session(session_id)
+                project_id = project_id or session["project_id"]
+                mounted = {document["id"] for document in session["documents"]}
+            if not project_id:
+                raise ValueError("缺少 project_id 或 session_id")
+            documents = store.list_documents(project_id)
+            for document in documents:
+                document["mounted"] = document["id"] in mounted
+            self._send_json({"project_id": project_id, "documents": documents})
+        except ValueError as exc:
+            self._send_error_json(HTTPStatus.BAD_REQUEST, str(exc))
+        except Exception as exc:
+            self._send_error_json(HTTPStatus.INTERNAL_SERVER_ERROR, f"内部错误：{exc}")
+
+    def _handle_document_import(self, payload: dict) -> None:
+        session_id = str(payload.get("session_id", "")).strip()
+        project_id = str(payload.get("project_id", "")).strip()
+        filename = str(payload.get("filename", "")).strip() or "未命名文件"
+        encoded = payload.get("data_base64", "")
+        if not isinstance(encoded, str) or not encoded.strip():
+            raise ValueError("缺少文件内容")
+        try:
+            raw = base64.b64decode(encoded, validate=True)
+        except (ValueError, TypeError) as exc:
+            raise ValueError("文件内容不是有效的 base64") from exc
+        if len(raw) > MAX_UPLOAD_BYTES:
+            raise ValueError("文件超过 10MB 上限")
+        store = WorkbenchStore()
+        if session_id and not project_id:
+            project_id = store.get_session(session_id)["project_id"]
+        if not project_id:
+            raise ValueError("缺少 project_id 或 session_id")
+        chunks = []
+        pages = extract_document_pages(filename, raw)
+        for page in pages:
+            for part in split_sources(page["text"]):
+                chunks.append({"text": part["text"], "page": page["page"]})
+        if not chunks:
+            raise ValueError("文件里没有可提取的文字")
+        overlap = overlap_stats(
+            "\n".join(page["text"] for page in pages),
+            store.project_chunk_texts(project_id),
+        )
+        document = store.create_document(
+            project_id,
+            filename,
+            Path(filename).suffix.lower().lstrip("."),
+            chunks,
+        )
+        mounted = False
+        if session_id:
+            store.mount_document(session_id, document["id"])
+            mounted = True
+        summary = {
+            key: document[key]
+            for key in ("id", "project_id", "name", "kind", "pages", "chars", "chunk_count", "created_at")
+        }
+        summary["mounted"] = mounted
+        summary["overlap"] = overlap
+        self._send_json(summary)
+
+    def _handle_document_mount(self, payload: dict, mount: bool) -> None:
+        session_id = str(payload.get("session_id", "")).strip()
+        document_id = str(payload.get("document_id", "")).strip()
+        if not session_id or not document_id:
+            raise ValueError("缺少 session_id 或 document_id")
+        store = WorkbenchStore()
+        if mount:
+            store.mount_document(session_id, document_id)
+        else:
+            store.unmount_document(session_id, document_id)
+        session = store.get_session(session_id)
+        self._send_json({"session_id": session_id, "documents": session["documents"]})
+
     def _handle_chat(self, payload: dict) -> None:
         messages = payload.get("messages")
         if not isinstance(messages, list) or not messages:
@@ -419,14 +616,90 @@ class Handler(BaseHTTPRequestHandler):
             sources = ""
         session_id = str(payload.get("session_id", "")).strip()
         store = WorkbenchStore() if session_id else None
+        attached = None
+        question = ""
+        for message in reversed(cleaned):
+            if message["role"] == "user":
+                question = message["content"]
+                break
+        force_regenerate = bool(payload.get("force_regenerate"))
         if store:
             session = store.get_session(session_id)
             if "sources" in payload:
                 store.update_session(session_id, sources=sources)
             else:
                 sources = session["sources"]
-        result = generate_verified_answer(cleaned, sources)
+            attached = store.session_attached_sources(session_id)
+            if question:
+                turns = store.recent_turns(session_id)
+                duplicate = find_duplicate(question, turns)
+                if duplicate and force_regenerate:
+                    # 用户对命中结果提出申诉：记录事件后正常重新生成
+                    store.record_self_loss_event(
+                        session_id,
+                        "appeal",
+                        question,
+                        matched_question=duplicate["matched_question"],
+                        similarity=duplicate["score"],
+                    )
+                elif duplicate:
+                    saved_chars = len(question) + len(sources) + sum(
+                        len(message["content"]) for message in cleaned
+                    )
+                    result = _reuse_previous_answer(
+                        turns[duplicate["index"]], duplicate, saved_chars
+                    )
+                    store.record_self_loss_event(
+                        session_id,
+                        "hit",
+                        question,
+                        matched_question=duplicate["matched_question"],
+                        similarity=duplicate["score"],
+                        saved_model_calls=1,
+                        saved_chars=saved_chars,
+                    )
+                    result["session_id"] = session_id
+                    self._send_json(result)
+                    return
+        history_loss = {"history_trimmed": 0, "history_deduped": 0, "saved_chars": 0}
+        generation_messages = cleaned
+        if store and question:
+            generation_messages, history_loss = _session_history(
+                store, session_id, question
+            )
+            if not generation_messages:
+                generation_messages = cleaned
+        result = generate_verified_answer(
+            generation_messages, sources, attached_sources=attached
+        )
         if store:
+            loss = (result.get("meta") or {}).get("context_loss") or {}
+            loss["history_trimmed"] = loss.get("history_trimmed", 0) + history_loss[
+                "history_trimmed"
+            ]
+            loss["history_deduped"] = loss.get("history_deduped", 0) + history_loss[
+                "history_deduped"
+            ]
+            loss["saved_chars"] = loss.get("saved_chars", 0) + history_loss["saved_chars"]
+            result.setdefault("meta", {})["context_loss"] = loss
+            if any(
+                loss.get(key)
+                for key in (
+                    "history_trimmed",
+                    "history_deduped",
+                    "source_deduped",
+                    "sentence_deduped",
+                    "saved_chars",
+                )
+            ):
+                store.record_context_loss_event(
+                    session_id,
+                    history_trimmed=loss.get("history_trimmed", 0),
+                    history_deduped=loss.get("history_deduped", 0),
+                    source_deduped=loss.get("source_deduped", 0),
+                    sentence_deduped=loss.get("sentence_deduped", 0),
+                    saved_chars=loss.get("saved_chars", 0),
+                )
             store.append_message(session_id, "user", cleaned[-1]["content"])
             store.append_message(session_id, "assistant", result["answer"], result)
             result["session_id"] = session_id

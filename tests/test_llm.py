@@ -196,6 +196,70 @@ class MockTests(unittest.TestCase):
         self.assertNotIn("source", [claim["support"] for claim in result["claims"]])
         self.assertIn("未验证", "".join(result["open_questions"]) + result["answer"])
 
+    def test_mock_with_attached_document_pages(self):
+        result = generate_verified_answer(
+            [{"role": "user", "content": "论文里的实验结果是什么？"}],
+            "",
+            settings=self.settings(),
+            attached_sources=[
+                {
+                    "text": "论文实验结果：干预组体重平均下降 2.1 kg。",
+                    "page": 3,
+                    "document": "paper.pdf",
+                },
+                {
+                    "text": "对照组体重平均下降 0.3 kg。",
+                    "page": 4,
+                    "document": "paper.pdf",
+                },
+            ],
+        )
+        self.assertEqual(result["meta"]["sources_count"], 2)
+        self.assertEqual(result["meta"]["source_index"][0]["page"], 3)
+        self.assertEqual(result["meta"]["source_index"][0]["document"], "paper.pdf")
+        self.assertTrue(result["claims"][0]["source_ids"])
+
+    def test_near_duplicate_sources_are_deduped(self):
+        base = (
+            "研究纳入120名受试者，干预组60人，对照组60人。"
+            "8周后干预组体重平均下降2.1 kg，对照组下降0.3 kg。未报告不良事件。"
+        )
+        result = generate_verified_answer(
+            [{"role": "user", "content": "这项研究的主要结果是什么？"}],
+            base + "\n\n" + base.replace("未报告不良事件", "未报告严重不良事件"),
+            settings=self.settings(),
+        )
+        self.assertEqual(result["meta"]["sources_deduped"], 1)
+        self.assertEqual(result["meta"]["sources_count"], 1)
+        self.assertGreater(result["meta"]["context_loss"]["saved_chars"], 0)
+
+    def test_sentence_level_dedupe_reports_savings(self):
+        result = generate_verified_answer(
+            [{"role": "user", "content": "干预组体重有什么变化？"}],
+            "干预组体重平均下降2.1 kg。对照组下降0.3 kg。\n\n"
+            "水星近日点异常支持广义相对论。干预组体重平均下降2.1 kg。",
+            settings=self.settings(),
+        )
+        loss = result["meta"]["context_loss"]
+        self.assertEqual(loss["sentence_deduped"], 1)
+        self.assertGreater(loss["saved_chars"], 0)
+        self.assertEqual(result["meta"]["sources_count"], 2)
+
+    def test_dedupe_context_can_be_disabled(self):
+        text = (
+            "研究纳入120名受试者。干预组体重平均下降2.1 kg。\n\n"
+            "研究纳入120名受试者。干预组体重平均下降2.1 kg。"
+        )
+        result = generate_verified_answer(
+            [{"role": "user", "content": "干预组体重有什么变化？"}],
+            text,
+            settings=self.settings(),
+            dedupe_context=False,
+        )
+        self.assertEqual(result["meta"]["sources_deduped"], 0)
+        self.assertEqual(result["meta"]["context_loss"]["saved_chars"], 0)
+        self.assertEqual(result["meta"]["sources_count"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

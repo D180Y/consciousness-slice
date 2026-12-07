@@ -57,6 +57,110 @@ class WorkbenchStoreTests(unittest.TestCase):
         self.assertEqual([message["role"] for message in loaded["messages"]], ["user", "assistant"])
         self.assertEqual(loaded["messages"][1]["result"]["claims"][0]["text"], "断言一")
 
+    def test_documents_and_mounting(self):
+        project = self.store.create_project("论文库")
+        session = self.store.create_session(project["id"], "第一章")
+        document = self.store.create_document(
+            project["id"],
+            "paper.pdf",
+            "pdf",
+            [
+                {"page": 1, "text": "第一页的实验结果。"},
+                {"page": 2, "text": "第二页的讨论内容。"},
+            ],
+        )
+        self.assertEqual(document["pages"], 2)
+        self.assertEqual(document["chars"], 18)
+        self.assertEqual(document["chunk_count"], 2)
+
+        listed = self.store.list_documents(project["id"])
+        self.assertEqual([item["name"] for item in listed], ["paper.pdf"])
+
+        mounted = self.store.mount_document(session["id"], document["id"])
+        self.assertEqual(mounted["id"], document["id"])
+        loaded = self.store.get_session(session["id"])
+        self.assertEqual([item["id"] for item in loaded["documents"]], [document["id"]])
+
+        attached = self.store.session_attached_sources(session["id"])
+        self.assertEqual([item["page"] for item in attached], [1, 2])
+        self.assertEqual(attached[0]["document"], "paper.pdf")
+
+        self.store.unmount_document(session["id"], document["id"])
+        self.assertEqual(self.store.session_attached_sources(session["id"]), [])
+
+    def test_document_cannot_mount_across_projects(self):
+        project = self.store.create_project("项目甲")
+        other = self.store.create_project("项目乙")
+        document = self.store.create_document(
+            project["id"], "a.pdf", "pdf", [{"page": 1, "text": "内容"}]
+        )
+        other_session = self.store.create_session(other["id"], "别的会话")
+        with self.assertRaises(ValueError):
+            self.store.mount_document(other_session["id"], document["id"])
+
+    def test_self_loss_events_and_stats(self):
+        project = self.store.create_project("自流失")
+        session = self.store.create_session(project["id"], "会话")
+        self.store.append_message(session["id"], "user", "这项研究的主要结果是什么？")
+        self.store.append_message(
+            session["id"],
+            "assistant",
+            "结果如下",
+            {"answer": "结果如下", "claims": [], "open_questions": [], "meta": {}},
+        )
+        turns = self.store.recent_turns(session["id"])
+        self.assertEqual(len(turns), 1)
+        self.assertEqual(turns[0]["question"], "这项研究的主要结果是什么？")
+        self.assertEqual(turns[0]["answer"], "结果如下")
+
+        self.store.record_self_loss_event(
+            session["id"],
+            "hit",
+            "这项研究的主要结果是什么？",
+            saved_model_calls=1,
+            saved_chars=120,
+        )
+        self.store.record_self_loss_event(
+            session["id"], "appeal", "这项研究的主要结果是什么？"
+        )
+        stats = self.store.self_loss_stats(session["id"])
+        self.assertEqual(stats["hits"], 1)
+        self.assertEqual(stats["appeals"], 1)
+        self.assertEqual(stats["saved_model_calls"], 1)
+        self.assertEqual(stats["saved_chars"], 120)
+        self.assertEqual(stats["false_kill_rate"], 1.0)
+
+    def test_context_loss_events_and_stats(self):
+        project = self.store.create_project("上下文流失")
+        session = self.store.create_session(project["id"], "会话")
+        self.store.record_context_loss_event(
+            session["id"],
+            history_trimmed=1,
+            history_deduped=2,
+            source_deduped=3,
+            sentence_deduped=4,
+            saved_chars=456,
+        )
+        stats = self.store.context_loss_stats(session["id"])
+        self.assertEqual(stats["events"], 1)
+        self.assertEqual(stats["history_trimmed"], 1)
+        self.assertEqual(stats["history_deduped"], 2)
+        self.assertEqual(stats["source_deduped"], 3)
+        self.assertEqual(stats["sentence_deduped"], 4)
+        self.assertEqual(stats["saved_chars"], 456)
+
+    def test_project_chunk_texts(self):
+        project = self.store.create_project("文档库")
+        self.store.create_document(
+            project["id"],
+            "a.pdf",
+            "pdf",
+            [{"page": 1, "text": "第一段。"}, {"page": 2, "text": "第二段。"}],
+        )
+        self.assertEqual(
+            self.store.project_chunk_texts(project["id"]), ["第一段。", "第二段。"]
+        )
+
     def test_export_report(self):
         project = self.store.create_project("项目 <测试>")
         session = self.store.create_session(project["id"], "审计会话", "资料内容")

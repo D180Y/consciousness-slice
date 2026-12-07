@@ -6,6 +6,7 @@ const state = {
   sessionId: "",
   projectId: "",
   lastResult: null,
+  documents: [],
 };
 
 const $ = (id) => document.getElementById(id);
@@ -88,6 +89,77 @@ function refreshSources() {
   $("source-count").textContent = `${sourceChars().toLocaleString()} 字 · ${sourceCount()} 段`;
 }
 
+function documentMeta(doc) {
+  const parts = [];
+  if (doc.pages) parts.push(`${doc.pages} 页`);
+  parts.push(`${Number(doc.chars || 0).toLocaleString()} 字`);
+  if (doc.chunk_count) parts.push(`${doc.chunk_count} 块`);
+  return parts.join(" · ");
+}
+
+function renderDocuments() {
+  const list = $("document-list");
+  list.innerHTML = "";
+  $("doc-count").textContent = `${state.documents.length} 份`;
+  if (!state.documents.length) {
+    list.appendChild(el("li", "empty-doc", "资料库为空，上传 PDF 或文档后会按页保存在项目里。"));
+    return;
+  }
+  state.documents.forEach((doc) => {
+    const item = el("li");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = !!doc.mounted;
+    checkbox.title = doc.mounted ? "已挂载到当前研究" : "挂载到当前研究";
+    checkbox.addEventListener("change", () => toggleDocument(doc, checkbox));
+    item.appendChild(checkbox);
+    item.appendChild(el("span", "doc-name", doc.name));
+    item.appendChild(el("span", "doc-meta", documentMeta(doc)));
+    list.appendChild(item);
+  });
+}
+
+async function loadDocuments() {
+  if (!state.sessionId) {
+    state.documents = [];
+    renderDocuments();
+    return;
+  }
+  try {
+    const data = await api(
+      `/api/workbench/documents?session_id=${encodeURIComponent(state.sessionId)}`
+    );
+    state.documents = data.documents || [];
+  } catch (error) {
+    state.documents = [];
+    $("library-hint").textContent = `资料库加载失败：${error.message}`;
+  }
+  renderDocuments();
+}
+
+async function toggleDocument(doc, checkbox) {
+  const mount = checkbox.checked;
+  checkbox.disabled = true;
+  try {
+    const data = await post(
+      mount ? "/api/workbench/documents/mount" : "/api/workbench/documents/unmount",
+      { session_id: state.sessionId, document_id: doc.id }
+    );
+    const mountedIds = new Set((data.documents || []).map((item) => item.id));
+    state.documents.forEach((item) => {
+      item.mounted = mountedIds.has(item.id);
+    });
+    renderDocuments();
+    $("library-hint").textContent = mount
+      ? `已挂载 ${doc.name}，下次提问会作为上下文`
+      : `已卸载 ${doc.name}`;
+  } catch (error) {
+    checkbox.checked = !mount;
+    checkbox.disabled = false;
+    $("library-hint").textContent = error.message;
+  }
+}
+
 function emptyState() {
   const wrap = el("div", "empty");
   wrap.appendChild(el("h2", null, "把研究回答拆成可核查的断言"));
@@ -114,7 +186,7 @@ function pendingMessage() {
   return wrap;
 }
 
-function assistantMessage(data) {
+function assistantMessage(data, turn) {
   const wrap = el("div", "msg assistant");
   wrap.appendChild(el("div", "label", "意识切片"));
   wrap.appendChild(el("div", "bubble", data.answer));
@@ -128,7 +200,37 @@ function assistantMessage(data) {
   if (data.meta && data.meta.audit === "unavailable") {
     row.appendChild(el("span", "pill bad", "核查不可用"));
   }
+  const contextLoss = data.meta && data.meta.context_loss;
+  if (contextLoss && contextLoss.saved_chars > 0) {
+    const pill = el(
+      "span",
+      "pill",
+      `上下文流失 · 节省 ${Number(contextLoss.saved_chars).toLocaleString()} 字`
+    );
+    pill.title =
+      `过期 ${contextLoss.history_trimmed || 0} 轮 · ` +
+      `重复问答 ${contextLoss.history_deduped || 0} 轮 · ` +
+      `整段去重 ${contextLoss.source_deduped || 0} 段 · ` +
+      `重复句 ${contextLoss.sentence_deduped || 0} 句`;
+    row.appendChild(pill);
+  }
   wrap.appendChild(row);
+
+  const loss = data.meta && data.meta.self_loss;
+  if (loss && loss.hit) {
+    const bar = el("div", "self-loss");
+    const saved = Number(loss.saved_chars || 0).toLocaleString();
+    bar.appendChild(
+      el("span", "pill", `自流失命中 · 跳过 1 次模型调用（约 ${saved} 字）`)
+    );
+    if (turn) {
+      const button = el("button", "ghost mini", "重新生成");
+      button.type = "button";
+      button.addEventListener("click", () => regenerate(turn, button));
+      bar.appendChild(button);
+    }
+    wrap.appendChild(bar);
+  }
   return wrap;
 }
 
@@ -138,7 +240,7 @@ function renderMessages() {
   if (!state.turns.length) box.appendChild(emptyState());
   state.turns.forEach((turn) => {
     box.appendChild(userMessage(turn.user));
-    if (turn.assistant) box.appendChild(assistantMessage(turn.assistant));
+    if (turn.assistant) box.appendChild(assistantMessage(turn.assistant, turn));
     else if (turn.pending) box.appendChild(pendingMessage());
     if (turn.error) box.appendChild(el("div", "error", turn.error));
   });
@@ -152,6 +254,9 @@ function renderTrace(data) {
   $("count-unverified").textContent = String(counts.unverified);
 
   const meta = data.meta || {};
+  const sourceIndex = new Map(
+    (meta.source_index || []).map((item) => [item.id, item])
+  );
   let baseMeta = meta.mock
     ? "演示模式"
     : `${meta.model || "模型"} · 核查${auditLabel(meta.audit)}`;
@@ -181,7 +286,16 @@ function renderTrace(data) {
       );
     }
     if (claim.source_ids && claim.source_ids.length) {
-      tags.appendChild(el("span", "pill", claim.source_ids.join(" ")));
+      const labels = claim.source_ids.map((id) => {
+        const info = sourceIndex.get(id);
+        return info && info.page ? `${id} · p.${info.page}` : id;
+      });
+      const pill = el("span", "pill", labels.join(" "));
+      const documents = claim.source_ids
+        .map((id) => (sourceIndex.get(id) || {}).document)
+        .filter(Boolean);
+      if (documents.length) pill.title = Array.from(new Set(documents)).join("、");
+      tags.appendChild(pill);
     }
     if (claim.tool_ids && claim.tool_ids.length) {
       tags.appendChild(el("span", "pill", `工具 ${claim.tool_ids.join(" ")}`));
@@ -263,6 +377,7 @@ async function loadSession(sessionId) {
   $("save-status").textContent = `已恢复 · ${data.messages.length} 条消息`;
   $("sources-hint").textContent = "资料随研究会话保存在本地，并作为模型上下文";
   refreshSources();
+  await loadDocuments();
   renderMessages();
   if (state.lastResult) renderTrace(state.lastResult);
   else resetTrace();
@@ -357,6 +472,40 @@ async function send() {
   }
 }
 
+async function regenerate(turn, button) {
+  if (state.busy || !turn) return;
+  state.busy = true;
+  $("send").disabled = true;
+  if (button) button.disabled = true;
+  turn.pending = true;
+  turn.assistant = null;
+  turn.error = null;
+  renderMessages();
+  state.messages.push({ role: "user", content: turn.user });
+  try {
+    const data = await post("/api/chat", {
+      messages: state.messages,
+      sources: $("sources").value,
+      session_id: state.sessionId || undefined,
+      force_regenerate: true,
+    });
+    turn.pending = false;
+    turn.assistant = data;
+    state.lastResult = data;
+    state.messages.push({ role: "assistant", content: data.answer });
+    $("save-status").textContent = "已重新生成并保存";
+    renderMessages();
+    renderTrace(data);
+  } catch (error) {
+    turn.pending = false;
+    turn.error = error.message || "重新生成失败";
+    renderMessages();
+  } finally {
+    state.busy = false;
+    $("send").disabled = false;
+  }
+}
+
 $("send").addEventListener("click", send);
 $("input").addEventListener("keydown", (event) => {
   if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
@@ -404,6 +553,38 @@ $("source-file").addEventListener("change", async (event) => {
       $("sources-hint").textContent = `${file.name} 导入失败：${error.message}`;
     }
   }
+});
+
+$("document-file").addEventListener("change", async (event) => {
+  const files = Array.from(event.target.files || []);
+  event.target.value = "";
+  if (!files.length || !state.sessionId) return;
+  for (const file of files) {
+    if (file.size > 10 * 1024 * 1024) {
+      $("library-hint").textContent = `${file.name} 超过 10MB 上限`;
+      continue;
+    }
+    $("library-hint").textContent = `正在解析 ${file.name}…`;
+    try {
+      const doc = await post("/api/workbench/documents/import", {
+        project_id: state.projectId,
+        session_id: state.sessionId,
+        filename: file.name,
+        data_base64: await fileToBase64(file),
+      });
+      const pageText = doc.pages ? ` · ${doc.pages} 页` : "";
+      const overlap = doc.overlap;
+      const overlapText =
+        overlap && overlap.overlap_ratio > 0
+          ? ` · 与已有资料重复 ${Math.round(overlap.overlap_ratio * 100)}%`
+          : "";
+      $("library-hint").textContent =
+        `已导入 ${doc.name}${pageText}${overlapText} · ${Number(doc.chars || 0).toLocaleString()} 字`;
+    } catch (error) {
+      $("library-hint").textContent = `${file.name} 导入失败：${error.message}`;
+    }
+  }
+  await loadDocuments();
 });
 
 $("sources").addEventListener("input", refreshSources);

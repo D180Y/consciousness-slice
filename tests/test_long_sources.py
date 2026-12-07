@@ -7,10 +7,29 @@ import zipfile
 from cs.llm import (
     MAX_CONTEXT_CHARS,
     SOURCE_CHUNK_CHARS,
+    merge_attached_sources,
     select_sources,
     split_sources,
 )
-from cs.server import extract_document_text
+from cs.server import extract_document_pages, extract_document_text
+
+
+def make_pdf(page_texts):
+    """用 PyMuPDF 生成多页 PDF；未安装时返回 None。"""
+    try:
+        try:
+            import pymupdf as pdf_lib
+        except ImportError:
+            import fitz as pdf_lib
+    except ImportError:
+        return None
+    document = pdf_lib.open()
+    for text in page_texts:
+        page = document.new_page()
+        page.insert_text((72, 72), text, fontsize=12)
+    data = document.tobytes()
+    document.close()
+    return data
 
 
 class LongSourceTests(unittest.TestCase):
@@ -36,6 +55,17 @@ class LongSourceTests(unittest.TestCase):
         self.assertLessEqual(sum(len(source["text"]) for source in selected), MAX_CONTEXT_CHARS)
         self.assertIn("S8", [source["id"] for source in selected])
 
+    def test_merge_attached_sources_dedupes_and_numbers(self):
+        base = split_sources("手填资料一\n\n手填资料二")
+        attached = [
+            {"text": "手填资料二", "page": 1, "document": "a.pdf"},
+            {"text": "资料库独有内容", "page": 7, "document": "a.pdf"},
+        ]
+        merged = merge_attached_sources(base, attached)
+        self.assertEqual([source["id"] for source in merged], ["S1", "S2", "S3"])
+        self.assertEqual(merged[2]["page"], 7)
+        self.assertEqual(merged[2]["document"], "a.pdf")
+
 
 class DocumentImportTests(unittest.TestCase):
     def test_txt_utf8(self):
@@ -56,9 +86,24 @@ class DocumentImportTests(unittest.TestCase):
         text = extract_document_text("paper.docx", buffer.getvalue())
         self.assertEqual(text, "第一段\n\n第二段")
 
-    def test_pdf_rejected_with_clear_message(self):
+    def test_pdf_pages_keep_page_numbers(self):
+        raw = make_pdf(["First page result 2.1 kg", "Second page result 0.3 kg"])
+        if raw is None:
+            self.skipTest("未安装 PyMuPDF")
+        pages = extract_document_pages("paper.pdf", raw)
+        self.assertEqual([page["page"] for page in pages], [1, 2])
+        self.assertIn("First page", pages[0]["text"])
+        self.assertIn("Second page", pages[1]["text"])
+        joined = extract_document_text("paper.pdf", raw)
+        self.assertIn("First page", joined)
+        self.assertIn("Second page", joined)
+
+    def test_broken_pdf_raises_clear_error(self):
+        raw = make_pdf(["placeholder"])
+        if raw is None:
+            self.skipTest("未安装 PyMuPDF")
         with self.assertRaises(ValueError):
-            extract_document_text("a.pdf", b"%PDF-1.4")
+            extract_document_pages("broken.pdf", raw[:40] + b"broken")
 
 
 if __name__ == "__main__":

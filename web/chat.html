@@ -43,10 +43,23 @@
         <textarea id="sources" placeholder="粘贴论文摘要、笔记或资料。空行分段，每段会变成 [S1]、[S2]…"></textarea>
         <div class="sources-actions">
           <label class="ghost file-label" for="source-file">导入文件</label>
-          <input id="source-file" type="file" accept=".txt,.md,.csv,.docx" multiple hidden />
+          <input id="source-file" type="file" accept=".txt,.md,.csv,.docx,.pdf" multiple hidden />
           <button id="apply-sources" class="ghost" type="button">应用资料</button>
-          <span id="sources-hint" class="hint">支持 txt / md / csv / docx，单文件 ≤ 10MB</span>
+          <span id="sources-hint" class="hint">支持 txt / md / csv / docx / pdf，单文件 ≤ 10MB</span>
         </div>
+      </details>
+
+      <details class="sources" id="library-panel">
+        <summary>
+          <span>项目资料库 · 跨会话复用</span>
+          <span id="doc-count" class="source-count">0 份</span>
+        </summary>
+        <div class="sources-actions">
+          <label class="ghost file-label" for="document-file">上传文档</label>
+          <input id="document-file" type="file" accept=".pdf,.txt,.md,.csv,.docx" multiple hidden />
+          <span id="library-hint" class="hint">PDF 按页解析；重复内容在问答时自动跳过</span>
+        </div>
+        <ul id="document-list" class="document-list"></ul>
       </details>
 
       <div id="messages" class="messages">

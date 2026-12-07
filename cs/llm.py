@@ -26,6 +26,7 @@ from typing import Dict, List, Optional, Sequence
 
 from .math_tools import available as math_available
 from .math_tools import format_results, run_calls
+from .self_loss import dedupe_source_sentences, dedupe_sources
 
 CONFIG_PATH = Path(__file__).resolve().parent.parent / "config.local.json"
 
@@ -213,6 +214,51 @@ def source_stats(sources: Sequence[dict]) -> dict:
         "count": len(sources),
         "chars": sum(len(source.get("text", "")) for source in sources),
     }
+
+
+def merge_attached_sources(
+    sources: Sequence[dict], attached: Optional[Sequence[dict]] = None
+) -> List[dict]:
+    """把手填资料与资料库分块合并：去掉重复文本，再按顺序统一编号。"""
+    merged = [dict(source) for source in sources]
+    seen = {
+        _normalize_for_match(source.get("text", ""))
+        for source in merged
+        if source.get("text")
+    }
+    for item in attached or []:
+        if not isinstance(item, dict):
+            continue
+        text = str(item.get("text", "")).strip()
+        if not text:
+            continue
+        key = _normalize_for_match(text)
+        if key and key in seen:
+            continue
+        seen.add(key)
+        merged.append(
+            {
+                "text": text,
+                "page": item.get("page"),
+                "document": str(item.get("document") or ""),
+            }
+        )
+    for index, source in enumerate(merged):
+        source["id"] = f"S{index + 1}"
+    return merged
+
+
+def _source_index(sources: Sequence[dict]) -> List[dict]:
+    """给前端/报告用的资料索引：编号、来源文档与页码。"""
+    return [
+        {
+            "id": source["id"],
+            "document": source.get("document") or "",
+            "page": source.get("page"),
+            "chars": len(source.get("text", "")),
+        }
+        for source in sources
+    ]
 
 
 def _tokens(text: str) -> set:
@@ -787,9 +833,31 @@ def generate_verified_answer(
     messages: Sequence[dict],
     sources_text: str = "",
     settings: Optional[LLMSettings] = None,
+    attached_sources: Optional[Sequence[dict]] = None,
+    dedupe_context: bool = True,
 ) -> dict:
     settings = settings or LLMSettings.from_env()
-    all_sources = split_sources(sources_text)
+    merged_sources = merge_attached_sources(
+        split_sources(sources_text), attached_sources
+    )
+    if dedupe_context:
+        chunk_sources, duplicate_sources = dedupe_sources(merged_sources)
+        all_sources, dropped_sentences = dedupe_source_sentences(chunk_sources)
+    else:
+        all_sources = merged_sources
+        duplicate_sources = []
+        dropped_sentences = []
+    for index, source in enumerate(all_sources):
+        source["id"] = f"S{index + 1}"
+    dedupe_chars = sum(len(source.get("text", "")) for source in duplicate_sources)
+    sentence_chars = sum(len(sentence) for sentence in dropped_sentences)
+    context_loss = {
+        "history_trimmed": 0,
+        "history_deduped": 0,
+        "source_deduped": len(duplicate_sources),
+        "sentence_deduped": len(dropped_sentences),
+        "saved_chars": dedupe_chars + sentence_chars,
+    }
     question = ""
     for message in reversed(messages):
         if message.get("role") == "user":
@@ -801,9 +869,13 @@ def generate_verified_answer(
     )
     total_chars = sum(len(source["text"]) for source in all_sources)
     stats = {
-        "sources_total": len(all_sources),
+        "sources_total": len(merged_sources),
+        "sources_deduped": len(duplicate_sources),
+        "sentences_deduped": len(dropped_sentences),
         "sources_dropped": dropped,
         "source_chars": sum(len(source["text"]) for source in sources),
+        "source_index": _source_index(sources),
+        "context_loss": context_loss,
     }
     if not all_sources:
         source_warning = "没有附加资料，所有事实性内容都应按未验证处理。"
@@ -815,7 +887,7 @@ def generate_verified_answer(
     # 短资料（<500 字）阈值放宽到 0.03——通常用户只贴一份完整资料，用代词提问时
     # 词面重合度会偏低（"这项研究"vs"减肥干预"）；真正不相关的资料通常 < 0.03
     # 长资料或多段资料保持 0.1，避免无关论文被放行
-    rel_threshold = 0.03 if len(sources_text or "") < 500 else 0.1
+    rel_threshold = 0.03 if total_chars < 500 else 0.1
     if all_sources and relevance is not None and relevance < rel_threshold:
         return {
             "answer": (
@@ -833,6 +905,8 @@ def generate_verified_answer(
                 "mismatch": True,
                 "relevance": relevance,
                 "source_warning": "资料与问题不匹配，已停止生成",
+                "source_index": _source_index(sources),
+                "context_loss": context_loss,
                 **stats,
             },
         }
